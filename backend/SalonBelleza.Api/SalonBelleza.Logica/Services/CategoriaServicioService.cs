@@ -1,0 +1,85 @@
+﻿using SalonBelleza.Logica.Dtos;
+using SalonBelleza.Logica.Exceptions;
+using SalonBelleza.Logica.Interfaces;
+using SalonBellezaDatos;
+using SalonBellezaDatos.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
+
+namespace SalonBelleza.Logica.Services
+{
+    public class CategoriaServicioService : ICategoriaServicioService
+    {
+        private readonly AppDbContext _context;
+
+        public CategoriaServicioService(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<CategoriaServicioDto>> GetAllAsync()
+        {
+            var categorias = await _context.CategoriaServicio
+                .AsNoTracking()
+                .OrderBy(x => x.Nombre)
+                .ToListAsync();
+
+            return categorias.Select(ToDto).ToList();
+        }
+
+        public async Task<CategoriaServicioDto> GetByIdAsync(int id)
+        {
+            var categoria = await _context.CategoriaServicio.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
+
+            return ToDto(categoria);
+        }
+
+        public async Task<CategoriaServicioDto> CreateAsync(CreateCategoriaServicioDto dto)
+        {
+            var categoria = new CategoriaServicio
+            {
+                Nombre = dto.Nombre,
+                IsActive = true
+            };
+
+            _context.CategoriaServicio.Add(categoria);
+            await _context.SaveChangesAsync();
+
+            return ToDto(categoria);
+        }
+
+        public async Task UpdateAsync(int id, UpdateCategoriaServicioDto dto)
+        {
+            var categoria = await _context.CategoriaServicio.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
+
+            categoria.Nombre = dto.Nombre;
+            categoria.IsActive = dto.IsActive;
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var categoria = await _context.CategoriaServicio.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
+
+            if (await _context.Servicio.AnyAsync(s => s.CategoriaId == id && s.IsActive))
+                throw new BusinessException("No se puede desactivar: la categoría tiene servicios activos.");
+
+            categoria.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+
+        private static CategoriaServicioDto ToDto(CategoriaServicio x) => new CategoriaServicioDto
+        {
+            Id = x.Id,
+            Nombre = x.Nombre,
+            IsActive = x.IsActive
+        };
+    }
+
+}

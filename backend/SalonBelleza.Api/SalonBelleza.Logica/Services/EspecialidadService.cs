@@ -1,0 +1,88 @@
+﻿using SalonBelleza.Logica.Dtos;
+using SalonBelleza.Logica.Exceptions;
+using SalonBelleza.Logica.Interfaces;
+using SalonBellezaDatos;
+using SalonBellezaDatos.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.EntityFrameworkCore;
+
+namespace SalonBelleza.Logica.Services
+{
+    public class EspecialidadService : IEspecialidadService
+    {
+        private readonly AppDbContext _context;
+
+        public EspecialidadService(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<EspecialidadDto>> GetAllAsync()
+        {
+            var especialidades = await _context.Especialidad
+                .AsNoTracking()
+                .OrderBy(x => x.Nombre)
+                .ToListAsync();
+
+            return especialidades.Select(ToDto).ToList();
+        }
+
+        public async Task<EspecialidadDto> GetByIdAsync(int id)
+        {
+            var especialidad = await _context.Especialidad.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
+
+            return ToDto(especialidad);
+        }
+
+        public async Task<EspecialidadDto> CreateAsync(CreateEspecialidadDto dto)
+        {
+            var especialidad = new Especialidad
+            {
+                Nombre = dto.Nombre,
+                Descripcion = dto.Descripcion,
+                IsActive = true
+            };
+
+            _context.Especialidad.Add(especialidad);
+            await _context.SaveChangesAsync();
+
+            return ToDto(especialidad);
+        }
+
+        public async Task UpdateAsync(int id, UpdateEspecialidadDto dto)
+        {
+            var especialidad = await _context.Especialidad.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
+
+            especialidad.Nombre = dto.Nombre;
+            especialidad.Descripcion = dto.Descripcion;
+            especialidad.IsActive = dto.IsActive;
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var especialidad = await _context.Especialidad.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
+
+            if (await _context.Empleado.AnyAsync(e => e.EspecialidadId == id && e.IsActive))
+                throw new BusinessException("No se puede desactivar: hay empleados activos con esta especialidad.");
+
+            especialidad.IsActive = false;
+            await _context.SaveChangesAsync();
+        }
+
+        private static EspecialidadDto ToDto(Especialidad x) => new EspecialidadDto
+        {
+            Id = x.Id,
+            Nombre = x.Nombre,
+            Descripcion = x.Descripcion,
+            IsActive = x.IsActive
+        };
+    }
+
+}

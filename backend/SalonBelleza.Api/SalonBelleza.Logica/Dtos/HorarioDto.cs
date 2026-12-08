@@ -27,4 +27,15 @@ namespace SalonBelleza.Logica.Dtos
         public TimeOnly HoraInicio { get; set; }
         public TimeOnly HoraFin { get; set; }
     }
+
+    public class UpdateHorarioDto
+    {
+        [Range(1, 7, ErrorMessage = "DiaSemana debe estar entre 1 (Lunes) y 7 (Domingo).")]
+        public int DiaSemana { get; set; }
+
+        public TimeOnly HoraInicio { get; set; }
+        public TimeOnly HoraFin { get; set; }
+        public bool IsActive { get; set; }
+    }
+
 }
