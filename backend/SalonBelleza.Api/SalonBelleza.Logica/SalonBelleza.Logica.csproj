@@ -11,11 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Domain\" />
-    <Folder Include="Dtos\" />
     <Folder Include="Interfaces\" />
-    <Folder Include="Constants\" />
-    <Folder Include="Exceptions\" />
     <Folder Include="Services\" />
   </ItemGroup>
 
