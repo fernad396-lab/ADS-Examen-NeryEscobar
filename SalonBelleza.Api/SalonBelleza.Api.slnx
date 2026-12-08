@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SalonBelleza.Api/SalonBelleza.Api.csproj" />
+  <Project Path="SalonBelleza.Logica/SalonBelleza.Logica.csproj" Id="bfd6b27b-b749-48d2-a02c-cdc784bdac48" />
+  <Project Path="SalonBellezaDatos/SalonBellezaDatos.csproj" Id="64f30d92-86af-4c0b-bd07-9fac138a7f24" />
+</Solution>
