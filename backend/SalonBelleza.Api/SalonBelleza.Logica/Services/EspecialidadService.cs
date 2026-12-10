@@ -62,7 +62,8 @@ namespace SalonBelleza.Logica.Services
                 ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
 
             dto.Nombre = dto.Nombre.Trim();
-            if (await _context.Especialidad.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
+            if (!string.Equals(especialidad.Nombre, dto.Nombre, StringComparison.OrdinalIgnoreCase) &&
+                await _context.Especialidad.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
                 throw new BusinessException($"Ya existe otra especialidad con el nombre {dto.Nombre}.");
 
             especialidad.Nombre = dto.Nombre;

@@ -71,7 +71,8 @@ namespace SalonBelleza.Logica.Services
 
             await ValidarEspecialidadAsync(dto.EspecialidadId);
 
-            if (await _context.Empleado.AnyAsync(x => x.Codigo == dto.Codigo && x.Id != id))
+            if (!string.Equals(empleado.Codigo, dto.Codigo, StringComparison.OrdinalIgnoreCase) &&
+                await _context.Empleado.AnyAsync(x => x.Codigo == dto.Codigo && x.Id != id))
                 throw new BusinessException($"Ya existe otro empleado con el código {dto.Codigo}.");
 
             empleado.Codigo = dto.Codigo;

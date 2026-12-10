@@ -68,7 +68,8 @@ namespace SalonBelleza.Logica.Services
             var usuario = await _context.Usuario.FirstOrDefaultAsync(x => x.Id == id)
                 ?? throw new NotFoundException($"No existe el usuario con Id {id}.");
 
-            if (await _context.Usuario.AnyAsync(x => x.Correo == dto.Correo && x.Id != id))
+            if (!string.Equals(usuario.Correo, dto.Correo, StringComparison.OrdinalIgnoreCase) &&
+                await _context.Usuario.AnyAsync(x => x.Correo == dto.Correo && x.Id != id))
                 throw new BusinessException($"Ya existe otro usuario con el correo {dto.Correo}.");
 
             usuario.NombreCompleto = dto.NombreCompleto;

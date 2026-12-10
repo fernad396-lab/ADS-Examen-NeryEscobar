@@ -71,10 +71,12 @@ namespace SalonBelleza.Logica.Services
             var cliente = await _context.Cliente.FirstOrDefaultAsync(x => x.Id == id)
                 ?? throw new NotFoundException($"No existe el cliente con Id {id}.");
 
-            if (await _context.Cliente.AnyAsync(x => x.Telefono == dto.Telefono && x.Id != id))
+            if (cliente.Telefono != dto.Telefono &&
+                await _context.Cliente.AnyAsync(x => x.Telefono == dto.Telefono && x.Id != id))
                 throw new BusinessException($"Ya existe otro cliente con el teléfono {dto.Telefono}.");
 
-            if (!string.IsNullOrWhiteSpace(dto.Correo) && await _context.Cliente.AnyAsync(x => x.Correo == dto.Correo && x.Id != id))
+            if (!string.IsNullOrWhiteSpace(dto.Correo) && !string.Equals(cliente.Correo, dto.Correo, StringComparison.OrdinalIgnoreCase) &&
+                await _context.Cliente.AnyAsync(x => x.Correo == dto.Correo && x.Id != id))
                 throw new BusinessException($"Ya existe otro cliente con el correo {dto.Correo}.");
 
             cliente.Nombre = dto.Nombre;

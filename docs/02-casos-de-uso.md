@@ -62,7 +62,7 @@ flowchart LR
 | Campo | Detalle |
 |---|---|
 | Actor | Visitante |
-| Flujo principal | 1. En Login pulsa "Crear cuenta". 2. Ingresa nombre, correo, rol, contraseña y confirmación. 3. La app valida (correo, ≥ 6 caracteres, contraseñas iguales). 4. `POST api/usuario`. 5. Mensaje de éxito y regreso al Login. |
+| Flujo principal | 1. En Login pulsa "Crear cuenta". 2. Ingresa nombre, correo, contraseña y confirmación (la cuenta siempre se crea como `Recepcionista`; el Admin asigna roles desde Usuarios). 3. La app valida (correo, ≥ 6 caracteres, contraseñas iguales). 4. `POST api/usuario`. 5. Mensaje de éxito y regreso al Login. |
 | Flujos alternos | 4a. Correo repetido → "Ya existe un usuario con el correo …". |
 
 ### CU-06 Agendar cita
