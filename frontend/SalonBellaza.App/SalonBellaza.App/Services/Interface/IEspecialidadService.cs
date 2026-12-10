@@ -11,5 +11,6 @@ namespace SalonBellaza.App.Services.Interface
         Task<Especialidad> CreateAsync(EspecialidadRequest request);
         Task UpdateAsync(int id, EspecialidadRequest request);
         Task DeleteAsync(int id);
+        Task EliminarAsync(int id);
     }
 }

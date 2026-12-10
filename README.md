@@ -169,7 +169,7 @@ Todas las rutas están en **singular** (`api/[controller]`).
 | Pago | `POST` · `GET` | `/api/pago` · `/api/pago/{id}` | Registrar pago (cita → Completada) · Detalle |
 | Reporte | `GET` | `/api/reporte/ventas-por-empleado?desde=&hasta=` | Ventas por empleado |
 
-Los `DELETE` realizan **desactivación lógica** (`IsActive = false`). Los errores se devuelven como `{ "status": 400, "mensaje": "..." }` y la app los muestra con `ApiException`.
+Los `DELETE` realizan **desactivación lógica** (`IsActive = false`). Además, `DELETE /api/{entidad}/{id}/permanente` (cliente, empleado, especialidad, categoriaservicio, servicio, horario, usuario) elimina definitivamente el registro **solo si no tiene registros relacionados**; si los tiene, responde 400 y se debe desactivar. En la app, Eliminar y Desactivar solo los ve el **Admin**; el Recepcionista accede a Inicio, Citas, Pagos y Clientes. Los errores se devuelven como `{ "status": 400, "mensaje": "..." }` y la app los muestra con `ApiException`.
 
 ## 7. Documentación
 

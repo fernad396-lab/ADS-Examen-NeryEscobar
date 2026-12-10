@@ -49,6 +49,7 @@ public partial class HorariosViewModel : BaseViewModel, IQueryAttributable
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () =>
         {
             var empleados = await _empleadoService.GetAllAsync();
@@ -114,6 +115,22 @@ public partial class HorariosViewModel : BaseViewModel, IQueryAttributable
         if (await EjecutarAsync(() => _horarioService.DeleteAsync(horario.Id)))
         {
             await MostrarExitoAsync("Horario desactivado.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(Horario horario)
+    {
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar el turno del {horario.DiaTexto} de {horario.EmpleadoNombre}? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _horarioService.EliminarAsync(horario.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

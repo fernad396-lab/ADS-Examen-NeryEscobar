@@ -33,6 +33,7 @@ public partial class EmpleadosViewModel : BaseViewModel
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () =>
         {
             var empleadosTask = _empleadoService.GetAllAsync();
@@ -96,6 +97,22 @@ public partial class EmpleadosViewModel : BaseViewModel
         if (await EjecutarAsync(() => _empleadoService.DeleteAsync(empleado.Id)))
         {
             await MostrarExitoAsync($"{empleado.Nombre} fue desactivado.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(Empleado empleado)
+    {
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar {empleado.Nombre}? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _empleadoService.EliminarAsync(empleado.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

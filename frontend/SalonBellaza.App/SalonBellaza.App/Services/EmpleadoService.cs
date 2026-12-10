@@ -24,5 +24,8 @@ namespace SalonBellaza.App.Services
 
         // Desactivación lógica (IsActive = false) en el backend
         public Task DeleteAsync(int id) => _api.DeleteAsync($"{Url}/{id}");
+
+        // DELETE {Url}/{id}/permanente: eliminación definitiva (solo si no tiene registros relacionados)
+        public Task EliminarAsync(int id) => _api.DeleteAsync($"{Url}/{id}/permanente");
     }
 }

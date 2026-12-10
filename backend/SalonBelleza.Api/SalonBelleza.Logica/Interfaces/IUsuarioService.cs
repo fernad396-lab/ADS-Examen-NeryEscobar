@@ -12,6 +12,7 @@ namespace SalonBelleza.Logica.Interfaces
         Task<UsuarioDto> CreateAsync(CreateUsuarioDto dto);
         Task UpdateAsync(int id, UpdateUsuarioDto dto);
         Task DeleteAsync(int id);
+        Task EliminarAsync(int id);
         Task<UsuarioDto> LoginAsync(LoginDto dto);
     }
 }

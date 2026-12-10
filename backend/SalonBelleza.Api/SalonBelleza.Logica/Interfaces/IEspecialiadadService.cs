@@ -12,5 +12,6 @@ namespace SalonBelleza.Logica.Interfaces
         Task<EspecialidadDto> CreateAsync(CreateEspecialidadDto dto);
         Task UpdateAsync(int id, UpdateEspecialidadDto dto);
         Task DeleteAsync(int id);
+        Task EliminarAsync(int id);
     }
 }

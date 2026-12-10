@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.DependencyInjection;
 using SalonBellaza.App.Helpers;
 using SalonBellaza.App.Services;
 
@@ -18,6 +19,14 @@ public partial class BaseViewModel : ObservableObject
     private bool isRefreshing;
 
     public bool IsNotBusy => !IsBusy;
+
+    // Rol del usuario en sesión: las acciones de administración (eliminar, desactivar) solo se muestran al Admin
+    [ObservableProperty]
+    private bool esAdmin;
+
+    protected static SesionService? Sesion => IPlatformApplication.Current?.Services.GetService<SesionService>();
+
+    protected void ActualizarRol() => EsAdmin = Sesion?.EsAdmin ?? false;
 
     // Ejecuta una acción mostrando el indicador de carga y traduciendo los errores a mensajes claros.
     // Devuelve true si la acción terminó sin errores.

@@ -71,7 +71,12 @@
                                         Command="{Binding BindingContext.EditarCommand, Source={x:Reference Pagina}}"
                                         CommandParameter="{Binding .}" />
                                     <Button x:DataType="{x:Null}" Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
+                                        IsVisible="{Binding BindingContext.EsAdmin, Source={x:Reference Pagina}}"
                                         Command="{Binding BindingContext.DesactivarCommand, Source={x:Reference Pagina}}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button x:DataType="{x:Null}" Text="Eliminar" Style="{StaticResource BotonChipPeligro}"
+                                        IsVisible="{Binding BindingContext.EsAdmin, Source={x:Reference Pagina}}"
+                                        Command="{Binding BindingContext.EliminarCommand, Source={x:Reference Pagina}}"
                                         CommandParameter="{Binding .}" />
                                 </HorizontalStackLayout>
                             </Grid>

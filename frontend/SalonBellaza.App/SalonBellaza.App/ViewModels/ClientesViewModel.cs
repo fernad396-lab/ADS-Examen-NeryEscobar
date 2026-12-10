@@ -35,6 +35,7 @@ public partial class ClientesViewModel : BaseViewModel
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () =>
         {
             // Si el texto es numérico se busca por teléfono, si no por nombre (GET api/cliente?nombre=&telefono=)
@@ -80,6 +81,22 @@ public partial class ClientesViewModel : BaseViewModel
         if (await EjecutarAsync(() => _clienteService.DeleteAsync(cliente.Id)))
         {
             await MostrarExitoAsync($"{cliente.Nombre} fue desactivado.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(Cliente cliente)
+    {
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar {cliente.Nombre}? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _clienteService.EliminarAsync(cliente.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

@@ -30,6 +30,7 @@ public partial class UsuariosViewModel : BaseViewModel
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () => _todos = await _usuarioService.GetAllAsync());
         AplicarFiltro();
     }
@@ -76,6 +77,28 @@ public partial class UsuariosViewModel : BaseViewModel
         if (await EjecutarAsync(() => _usuarioService.DeleteAsync(usuario.Id)))
         {
             await MostrarExitoAsync($"{usuario.NombreCompleto} fue desactivado.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(Usuario usuario)
+    {
+        if (usuario.Id == _sesion.UsuarioActual?.Id)
+        {
+            await MostrarAlertaAsync("Aviso", "No puedes eliminar tu propia cuenta mientras tienes la sesión abierta.");
+            return;
+        }
+
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar {usuario.NombreCompleto}? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _usuarioService.EliminarAsync(usuario.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

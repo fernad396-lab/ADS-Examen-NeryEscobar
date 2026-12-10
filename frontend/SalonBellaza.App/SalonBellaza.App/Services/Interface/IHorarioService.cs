@@ -11,5 +11,6 @@ namespace SalonBellaza.App.Services.Interface
         Task<Horario> CreateAsync(HorarioRequest request);
         Task UpdateAsync(int id, HorarioUpdateRequest request);
         Task DeleteAsync(int id);
+        Task EliminarAsync(int id);
     }
 }
