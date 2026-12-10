@@ -64,5 +64,16 @@ namespace SalonBelleza.Api.Controllers
             });
         }
 
+
+        // Eliminación definitiva (solo si no tiene registros relacionados)
+        [HttpDelete("{id:int}/permanente")]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            return await EjecutarAsync(async () =>
+            {
+                await _horarioService.EliminarAsync(id);
+                return NoContent();
+            });
+        }
     }
 }

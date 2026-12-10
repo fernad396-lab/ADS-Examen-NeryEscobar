@@ -111,5 +111,5 @@ flowchart LR
 | Campo | Detalle |
 |---|---|
 | Actor | Recepcionista (clientes) · Admin (resto) |
-| Flujo principal | 1. Abre el módulo desde el menú. 2. Busca o filtra. 3. "Nuevo" abre el formulario vacío; "Editar" lo abre con los datos (`GET …/{id}`). 4. Guardar valida en cliente y envía `POST` o `PUT`. 5. "Desactivar" pide confirmación y envía `DELETE` (borrado lógico). 6. La lista se recarga. |
+| Flujo principal | 1. Abre el módulo desde el menú. 2. Busca o filtra. 3. "Nuevo" abre el formulario vacío; "Editar" lo abre con los datos (`GET …/{id}`). 4. Guardar valida en cliente y envía `POST` o `PUT`. 5. "Desactivar" pide confirmación y envía `DELETE` (borrado lógico); "Eliminar" (solo Admin) pide confirmación y envía `DELETE …/{id}/permanente`, que la API rechaza si el registro tiene datos relacionados. 6. La lista se recarga. |
 | Flujos alternos | 5a. Reglas de integridad (p. ej. categoría con servicios activos) → mensaje del backend. |

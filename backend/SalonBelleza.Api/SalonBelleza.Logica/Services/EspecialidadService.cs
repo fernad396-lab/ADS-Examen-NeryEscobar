@@ -92,6 +92,20 @@ namespace SalonBelleza.Logica.Services
             Descripcion = x.Descripcion,
             IsActive = x.IsActive
         };
+
+        // Eliminación definitiva: solo se permite si no tiene registros relacionados.
+        // Si los tiene, se debe desactivar (DeleteAsync) para conservar el historial.
+        public async Task EliminarAsync(int id)
+        {
+            var entidad = await _context.Especialidad.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
+
+            if (await _context.Empleado.AnyAsync(e => e.EspecialidadId == id))
+                throw new BusinessException("No se puede eliminar: la especialidad tiene empleados asignados. Desactívalo para conservar el historial.");
+
+            _context.Especialidad.Remove(entidad);
+            await _context.SaveChangesAsync();
+        }
     }
 
 }

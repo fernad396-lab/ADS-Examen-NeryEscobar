@@ -30,9 +30,6 @@ public partial class InicioViewModel : BaseViewModel
     [ObservableProperty] private double avanceDia;
     [ObservableProperty] private string avanceTexto = string.Empty;
 
-    // Los accesos a Servicios, Equipo, Horarios y Reportes solo se muestran al Admin
-    [ObservableProperty] private bool esAdmin;
-
     public InicioViewModel(ICitaService citaService, IPagoService pagoService, IClienteService clienteService, SesionService sesion)
     {
         _citaService = citaService;

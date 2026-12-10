@@ -89,6 +89,20 @@ namespace SalonBelleza.Logica.Services
             Nombre = x.Nombre,
             IsActive = x.IsActive
         };
+
+        // Eliminación definitiva: solo se permite si no tiene registros relacionados.
+        // Si los tiene, se debe desactivar (DeleteAsync) para conservar el historial.
+        public async Task EliminarAsync(int id)
+        {
+            var entidad = await _context.CategoriaServicio.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
+
+            if (await _context.Servicio.AnyAsync(s => s.CategoriaId == id))
+                throw new BusinessException("No se puede eliminar: la categoría tiene servicios registrados. Desactívalo para conservar el historial.");
+
+            _context.CategoriaServicio.Remove(entidad);
+            await _context.SaveChangesAsync();
+        }
     }
 
 }

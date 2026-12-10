@@ -12,5 +12,6 @@ namespace SalonBelleza.Logica.Interfaces
         Task<HorarioDto> CreateAsync(CreateHorarioDto dto);
         Task UpdateAsync(int id, UpdateHorarioDto dto);
         Task DeleteAsync(int id);
+        Task EliminarAsync(int id);
     }
 }

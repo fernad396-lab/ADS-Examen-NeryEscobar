@@ -118,6 +118,23 @@ namespace SalonBelleza.Logica.Services
             EspecialidadNombre = x.Especialidad.Nombre,
             IsActive = x.IsActive
         };
+
+        // Eliminación definitiva: solo se permite si no tiene registros relacionados.
+        // Si los tiene, se debe desactivar (DeleteAsync) para conservar el historial.
+        public async Task EliminarAsync(int id)
+        {
+            var entidad = await _context.Empleado.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe el empleado con Id {id}.");
+
+            if (await _context.Cita.AnyAsync(c => c.EmpleadoId == id))
+                throw new BusinessException("No se puede eliminar: el empleado tiene citas registradas. Desactívalo para conservar el historial.");
+
+            if (await _context.Horario.AnyAsync(h => h.EmpleadoId == id))
+                throw new BusinessException("No se puede eliminar: el empleado tiene horarios registrados. Desactívalo para conservar el historial.");
+
+            _context.Empleado.Remove(entidad);
+            await _context.SaveChangesAsync();
+        }
     }
 
 }

@@ -120,6 +120,17 @@ namespace SalonBelleza.Logica.Services
             Rol = x.Rol,
             IsActive = x.IsActive
         };
+
+        // Eliminación definitiva: solo se permite si no tiene registros relacionados.
+        // Si los tiene, se debe desactivar (DeleteAsync) para conservar el historial.
+        public async Task EliminarAsync(int id)
+        {
+            var entidad = await _context.Usuario.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe el usuario con Id {id}.");
+
+            _context.Usuario.Remove(entidad);
+            await _context.SaveChangesAsync();
+        }
     }
 
 }

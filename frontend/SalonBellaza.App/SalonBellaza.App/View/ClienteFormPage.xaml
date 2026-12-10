@@ -33,7 +33,7 @@
                     <Border Style="{StaticResource Campo}">
                         <Entry Text="{Binding Correo}" Placeholder="correo@ejemplo.com" Keyboard="Email" MaxLength="100" IsSpellCheckEnabled="False" />
                     </Border>
-                    <Border Style="{StaticResource TarjetaAlta}" Padding="14,8" Margin="0,10,0,0" IsVisible="{Binding EsEdicion}">
+                    <Border Style="{StaticResource TarjetaAlta}" Padding="14,8" Margin="0,10,0,0" IsVisible="{Binding MostrarEstado}">
                         <Grid ColumnDefinitions="*,Auto">
                             <VerticalStackLayout VerticalOptions="Center">
                                 <Label Text="Cliente activo" FontFamily="OpenSansSemibold" />

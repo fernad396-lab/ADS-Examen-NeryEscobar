@@ -116,5 +116,16 @@ namespace SalonBelleza.Logica.Services
             HoraFin = x.HoraFin,
             IsActive = x.IsActive
         };
+
+        // Eliminación definitiva: solo se permite si no tiene registros relacionados.
+        // Si los tiene, se debe desactivar (DeleteAsync) para conservar el historial.
+        public async Task EliminarAsync(int id)
+        {
+            var entidad = await _context.Horario.FirstOrDefaultAsync(x => x.Id == id)
+                ?? throw new NotFoundException($"No existe el horario con Id {id}.");
+
+            _context.Horario.Remove(entidad);
+            await _context.SaveChangesAsync();
+        }
     }
 }

@@ -12,6 +12,7 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(EsEdicion))]
+    [NotifyPropertyChangedFor(nameof(MostrarEstado))]
     private int id;
 
     [ObservableProperty] private string nombre = string.Empty;
@@ -21,6 +22,9 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
     [ObservableProperty] private string subtitulo = "Registra los datos de contacto del cliente.";
 
     public bool EsEdicion => Id > 0;
+
+    // Solo el Admin puede activar/desactivar clientes
+    public bool MostrarEstado => EsEdicion && (Sesion?.EsAdmin ?? false);
 
     public ClienteFormViewModel(IClienteService clienteService)
     {

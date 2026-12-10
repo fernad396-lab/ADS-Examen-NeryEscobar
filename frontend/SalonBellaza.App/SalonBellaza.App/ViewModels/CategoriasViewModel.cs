@@ -27,6 +27,7 @@ public partial class CategoriasViewModel : BaseViewModel
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () => _todas = await _categoriaService.GetAllAsync());
         AplicarFiltro();
     }
@@ -67,6 +68,22 @@ public partial class CategoriasViewModel : BaseViewModel
         if (await EjecutarAsync(() => _categoriaService.DeleteAsync(categoria.Id)))
         {
             await MostrarExitoAsync($"La categoría \"{categoria.Nombre}\" fue desactivada.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(CategoriaServicio categoria)
+    {
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar la categoría \"{categoria.Nombre}\"? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _categoriaService.EliminarAsync(categoria.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

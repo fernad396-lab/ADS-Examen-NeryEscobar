@@ -49,6 +49,7 @@ public partial class ServiciosViewModel : BaseViewModel, IQueryAttributable
     [RelayCommand]
     private async Task CargarAsync()
     {
+        ActualizarRol();
         await EjecutarAsync(async () =>
         {
             var categorias = await _categoriaService.GetAllAsync();
@@ -107,6 +108,22 @@ public partial class ServiciosViewModel : BaseViewModel, IQueryAttributable
         if (await EjecutarAsync(() => _servicioService.DeleteAsync(servicio.Id)))
         {
             await MostrarExitoAsync($"\"{servicio.Nombre}\" fue desactivado.");
+            await CargarAsync();
+        }
+    }
+
+    // Eliminación definitiva (solo Admin). La API la rechaza si tiene registros relacionados.
+    [RelayCommand]
+    private async Task EliminarAsync(Servicio servicio)
+    {
+        if (!await ConfirmarAsync("Eliminar definitivamente",
+                $"¿Eliminar \"{servicio.Nombre}\"? Esta acción no se puede deshacer. Si tiene registros relacionados no se podrá eliminar; en ese caso desactívalo.",
+                "Sí, eliminar"))
+            return;
+
+        if (await EjecutarAsync(() => _servicioService.EliminarAsync(servicio.Id)))
+        {
+            await MostrarExitoAsync("Registro eliminado definitivamente.");
             await CargarAsync();
         }
     }

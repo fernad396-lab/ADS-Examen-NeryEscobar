@@ -25,5 +25,10 @@ namespace SalonBellaza.App.Services
         public Task UpdateAsync(int id, ClienteRequest request) => _api.PutAsync($"{Url}/{id}", request);
 
         public Task DeleteAsync(int id) => _api.DeleteAsync($"{Url}/{id}");
+
+
+        // DELETE {Url}/{id}/permanente: eliminación definitiva (solo si no tiene registros relacionados)
+
+        public Task EliminarAsync(int id) => _api.DeleteAsync($"{Url}/{id}/permanente");
     }
 }
