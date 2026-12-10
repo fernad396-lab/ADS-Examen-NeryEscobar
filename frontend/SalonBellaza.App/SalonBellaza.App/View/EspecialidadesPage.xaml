@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.EspecialidadesPage"
+                  x:DataType="vm:EspecialidadesViewModel"
+                  Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Encabezado -->
+        <Grid Padding="20,18,20,4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Equipo" Style="{StaticResource Sobretitulo}" />
+                <Label Text="Especialidades" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Resumen}" Style="{StaticResource Subtitulo}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="＋ Nueva" VerticalOptions="Center" Command="{Binding NuevoCommand}" />
+        </Grid>
+
+        <!-- Búsqueda y filtros -->
+        <VerticalStackLayout Grid.Row="1" Padding="20,10,20,6" Spacing="10">
+            <Border Style="{StaticResource Buscador}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Label Text="⌕" FontSize="20" TextColor="{StaticResource Primario}" VerticalOptions="Center" />
+                    <Entry Grid.Column="1" Text="{Binding TextoBusqueda}" Placeholder="Buscar especialidad..."
+                           IsSpellCheckEnabled="False" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Listado -->
+        <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Especialidades}" SelectionMode="None" Margin="20,6,20,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30,50" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="🎓" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="No hay especialidades para mostrar" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                        <Label Text="Ajusta la búsqueda o desliza hacia abajo para actualizar." Style="{StaticResource Nota}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="24" Color="Transparent" />
+                </CollectionView.Footer>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Especialidad">
+                        <Border Style="{StaticResource TarjetaLista}">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Style="{StaticResource IconoCirculo}" WidthRequest="48" HeightRequest="48">
+                                    <Label Text="🎓" Style="{StaticResource IconoTexto}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource TituloTarjeta}" />
+                                    <Label Text="{Binding DescripcionTexto}" Style="{StaticResource TextoSecundario}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Border Style="{StaticResource Badge}"
+                                        BackgroundColor="{Binding IsActive, Converter={StaticResource ActivoColor}, ConverterParameter=fondo}">
+                                    <Label Text="{Binding EstadoTexto}" Style="{StaticResource BadgeTexto}"
+                                           TextColor="{Binding IsActive, Converter={StaticResource ActivoColor}}" />
+                                </Border>
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="3" Spacing="8" HorizontalOptions="End" Margin="0,12,0,0">
+                                    <Button Text="Editar" Style="{StaticResource BotonChip}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EspecialidadesViewModel}}, Path=EditarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:EspecialidadesViewModel}}, Path=DesactivarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Indicador de carga -->
+        <Border Grid.Row="2" Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Cargando..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

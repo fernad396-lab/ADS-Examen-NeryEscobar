@@ -1,11 +1,9 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SalonBellaza.App.Helpers;
+using SalonBellaza.App.Models.Requests;
 using SalonBellaza.App.Services;
 using SalonBellaza.App.Services.Interface;
-using SalonBellaza.App.ViewModels;
-using SalonBellaza.App.Models.Requests;
-
-
 
 namespace SalonBellaza.App.ViewModels;
 
@@ -20,6 +18,12 @@ public partial class LoginViewModel : BaseViewModel
     [ObservableProperty]
     private string password = string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TextoVerPassword))]
+    private bool ocultarPassword = true;
+
+    public string TextoVerPassword => OcultarPassword ? "Mostrar" : "Ocultar";
+
     public LoginViewModel(IUsuarioService usuarioService, SesionService sesion)
     {
         _usuarioService = usuarioService;
@@ -28,16 +32,22 @@ public partial class LoginViewModel : BaseViewModel
     }
 
     [RelayCommand]
+    private void AlternarPassword() => OcultarPassword = !OcultarPassword;
+
+    [RelayCommand]
     private async Task IngresarAsync()
     {
-        if (string.IsNullOrWhiteSpace(Correo) || string.IsNullOrWhiteSpace(Password))
-        {
-            await MostrarAlertaAsync("Aviso", "Ingresa tu correo y contraseña.");
+        var errores = new List<string>();
+        if (Validacion.Vacio(Correo)) errores.Add("Ingresa tu correo.");
+        else if (!Validacion.EsCorreo(Correo)) errores.Add("El correo no tiene un formato válido.");
+        if (Validacion.Vacio(Password)) errores.Add("Ingresa tu contraseña.");
+
+        if (!await ValidarAsync(errores))
             return;
-        }
 
         await EjecutarAsync(async () =>
         {
+            // POST api/usuario/login
             var usuario = await _usuarioService.LoginAsync(new LoginRequest
             {
                 Correo = Correo.Trim(),
@@ -48,7 +58,13 @@ public partial class LoginViewModel : BaseViewModel
             Password = string.Empty;
 
             // "//" = ruta absoluta: reemplaza el login y no deja volver atrás
-            await Shell.Current.GoToAsync("//clientes");
+            await Shell.Current.GoToAsync("//inicio");
         });
+    }
+
+    [RelayCommand]
+    private async Task CrearCuentaAsync()
+    {
+        await Shell.Current.GoToAsync("registro");
     }
 }

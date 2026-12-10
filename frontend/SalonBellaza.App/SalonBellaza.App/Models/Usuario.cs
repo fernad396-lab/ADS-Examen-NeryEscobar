@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con UsuarioDto (SalonBelleza.Logica)
     public class Usuario
     {
         public int Id { get; set; }
@@ -11,5 +8,8 @@ namespace SalonBellaza.App.Models
         public string Correo { get; set; } = string.Empty;
         public string Rol { get; set; } = string.Empty;
         public bool IsActive { get; set; }
+
+        public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
+        public string Iniciales => Texto.Iniciales(NombreCompleto);
     }
 }

@@ -1,9 +1,6 @@
-﻿using SalonBellaza.App.Models;
+using SalonBellaza.App.Models;
 using SalonBellaza.App.Models.Requests;
 using SalonBellaza.App.Services.Interface;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SalonBellaza.App.Services
 {
@@ -17,40 +14,16 @@ namespace SalonBellaza.App.Services
             _api = api;
         }
 
-        public Task<List<Cliente>> GetAllAsync(string? nombre, string? telefono)
-        {
-         
-            var filtros = new List<string>();
+        // GET api/cliente?nombre=...&telefono=...
+        public Task<List<Cliente>> GetAllAsync(string? nombre = null, string? telefono = null)
+            => _api.GetAsync<List<Cliente>>(ApiService.ConFiltros(Url, ("nombre", nombre), ("telefono", telefono)));
 
-            if (!string.IsNullOrWhiteSpace(nombre))
-                filtros.Add($"nombre={Uri.EscapeDataString(nombre)}");
+        public Task<Cliente> GetByIdAsync(int id) => _api.GetAsync<Cliente>($"{Url}/{id}");
 
-            if (!string.IsNullOrWhiteSpace(telefono))
-                filtros.Add($"telefono={Uri.EscapeDataString(telefono)}");
+        public Task<Cliente> CreateAsync(ClienteRequest request) => _api.PostAsync<Cliente>(Url, request);
 
-            var url = filtros.Count > 0 ? $"{Url}?{string.Join("&", filtros)}" : Url;
+        public Task UpdateAsync(int id, ClienteRequest request) => _api.PutAsync($"{Url}/{id}", request);
 
-            return _api.GetAsync<List<Cliente>>(url);
-        }
-
-        public Task<Cliente> GetByIdAsync(int id)
-        {
-            return _api.GetAsync<Cliente>($"{Url}/{id}");
-        }
-
-        public Task<Cliente> CreateAsync(ClienteRequest request)
-        {
-            return _api.PostAsync<Cliente>(Url, request);
-        }
-
-        public Task UpdateAsync(int id, ClienteRequest request)
-        {
-            return _api.PutAsync($"{Url}/{id}", request);
-        }
-
-        public Task DeleteAsync(int id)
-        {
-            return _api.DeleteAsync($"{Url}/{id}");
-        }
+        public Task DeleteAsync(int id) => _api.DeleteAsync($"{Url}/{id}");
     }
 }

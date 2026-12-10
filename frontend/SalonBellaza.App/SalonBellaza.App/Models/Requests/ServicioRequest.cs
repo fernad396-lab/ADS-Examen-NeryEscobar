@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models.Requests
 {
+    // POST -> CreateServicioDto | PUT -> UpdateServicioDto (agrega IsActive)
     public class ServicioRequest
     {
         public string Codigo { get; set; } = string.Empty;

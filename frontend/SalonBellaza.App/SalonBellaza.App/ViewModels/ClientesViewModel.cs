@@ -1,8 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SalonBellaza.App.Models;
 using SalonBellaza.App.Services.Interface;
-using SalonBellaza.App.ViewModels;
 using System.Collections.ObjectModel;
 
 namespace SalonBellaza.App.ViewModels;
@@ -17,10 +16,20 @@ public partial class ClientesViewModel : BaseViewModel
     [ObservableProperty]
     private string textoBusqueda = string.Empty;
 
+    [ObservableProperty]
+    private string resumen = string.Empty;
+
     public ClientesViewModel(IClienteService clienteService)
     {
         _clienteService = clienteService;
         Title = "Clientes";
+    }
+
+    // Si se borra el texto de búsqueda se vuelve a mostrar todo
+    partial void OnTextoBusquedaChanged(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) && !IsBusy)
+            CargarCommand.Execute(null);
     }
 
     [RelayCommand]
@@ -28,7 +37,7 @@ public partial class ClientesViewModel : BaseViewModel
     {
         await EjecutarAsync(async () =>
         {
-        
+            // Si el texto es numérico se busca por teléfono, si no por nombre (GET api/cliente?nombre=&telefono=)
             var texto = TextoBusqueda?.Trim();
             var esTelefono = !string.IsNullOrEmpty(texto) && texto.All(c => char.IsDigit(c) || c == '-');
 
@@ -39,6 +48,8 @@ public partial class ClientesViewModel : BaseViewModel
             Clientes.Clear();
             foreach (var cliente in lista)
                 Clientes.Add(cliente);
+
+            Resumen = $"{lista.Count} clientes · {lista.Count(c => c.IsActive)} activos";
         });
     }
 
@@ -63,11 +74,13 @@ public partial class ClientesViewModel : BaseViewModel
             return;
         }
 
-        var confirmar = await ConfirmarAsync("Desactivar cliente", $"¿Desactivar a {cliente.Nombre}?");
-        if (!confirmar)
+        if (!await ConfirmarAsync("Desactivar cliente", $"¿Desactivar a {cliente.Nombre}? Ya no podrá agendar nuevas citas.", "Sí, desactivar"))
             return;
 
-        await EjecutarAsync(() => _clienteService.DeleteAsync(cliente.Id));
-        await CargarAsync();
+        if (await EjecutarAsync(() => _clienteService.DeleteAsync(cliente.Id)))
+        {
+            await MostrarExitoAsync($"{cliente.Nombre} fue desactivado.");
+            await CargarAsync();
+        }
     }
 }

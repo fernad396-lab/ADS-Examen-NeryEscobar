@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.PagoFormPage"
+                  x:DataType="vm:PagoFormViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="720">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,18,20,24" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Caja" Style="{StaticResource Sobretitulo}" />
+                    <Label Text="Registrar pago" Style="{StaticResource Titulo}" />
+                    <Label Text="Al cobrar, la cita pasa automáticamente a Completada." Style="{StaticResource Subtitulo}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource Tarjeta}" Padding="20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="CITA A COBRAR *" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Picker ItemsSource="{Binding CitasPorCobrar}" SelectedItem="{Binding CitaSeleccionada}" Title="Selecciona una cita pendiente de pago" />
+                        </Border>
+                        <Label Text="No hay citas pendientes de cobro." Style="{StaticResource Nota}" TextColor="{StaticResource Advertencia}"
+                               IsVisible="{Binding SinCitas}" />
+
+                        <Label Text="MÉTODO DE PAGO *" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Picker ItemsSource="{Binding Metodos}" SelectedItem="{Binding MetodoSeleccionado}" Title="Selecciona el método" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Vista previa del cobro -->
+                <Border Style="{StaticResource TarjetaHero}" IsVisible="{Binding HayCita}">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+                        <Label Text="{Binding CitaSeleccionada.Id, StringFormat='Resumen · Cita #{0}'}" Style="{StaticResource Sobretitulo}" />
+                        <Label Grid.Row="1" Text="{Binding CitaSeleccionada.TotalTexto}" Style="{StaticResource Display}" TextColor="{StaticResource Champagne}" />
+                        <Label Grid.Row="2" Style="{StaticResource Subtitulo}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding CitaSeleccionada.ClienteNombre}" />
+                                    <Span Text="  ·  " />
+                                    <Span Text="{Binding CitaSeleccionada.FechaTexto}" />
+                                    <Span Text="  ·  " />
+                                    <Span Text="{Binding CitaSeleccionada.RangoTexto}" TextColor="{StaticResource Primario}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Grid.Row="3" Text="{Binding CitaSeleccionada.ServiciosTexto}" Style="{StaticResource Nota}" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" BackgroundColor="{StaticResource FondoAlterno}" StrokeThickness="0" StrokeShape="RoundRectangle 0" Padding="20,12">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Command="{Binding CancelarCommand}" />
+                <Button Grid.Column="1" Text="Registrar pago" Style="{StaticResource BotonExito}"
+                        Command="{Binding RegistrarCommand}" IsEnabled="{Binding IsNotBusy}" />
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Procesando..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

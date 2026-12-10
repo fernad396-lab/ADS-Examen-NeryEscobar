@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models.Requests
 {
+    // POST -> CreateEspecialidadDto | PUT -> UpdateEspecialidadDto (agrega IsActive)
     public class EspecialidadRequest
     {
         public string Nombre { get; set; } = string.Empty;

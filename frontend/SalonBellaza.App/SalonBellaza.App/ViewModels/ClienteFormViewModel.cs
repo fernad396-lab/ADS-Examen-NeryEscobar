@@ -1,8 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SalonBellaza.App.Helpers;
 using SalonBellaza.App.Models.Requests;
 using SalonBellaza.App.Services.Interface;
-using SalonBellaza.App.ViewModels;
 
 namespace SalonBellaza.App.ViewModels;
 
@@ -14,17 +14,11 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
     [NotifyPropertyChangedFor(nameof(EsEdicion))]
     private int id;
 
-    [ObservableProperty]
-    private string nombre = string.Empty;
-
-    [ObservableProperty]
-    private string telefono = string.Empty;
-
-    [ObservableProperty]
-    private string? correo;
-
-    [ObservableProperty]
-    private bool isActive = true;
+    [ObservableProperty] private string nombre = string.Empty;
+    [ObservableProperty] private string telefono = string.Empty;
+    [ObservableProperty] private string? correo;
+    [ObservableProperty] private bool isActive = true;
+    [ObservableProperty] private string subtitulo = "Registra los datos de contacto del cliente.";
 
     public bool EsEdicion => Id > 0;
 
@@ -36,9 +30,11 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (query.TryGetValue("id", out var valor) && int.TryParse(valor?.ToString(), out var idRecibido) && idRecibido > 0)
+        var idRecibido = LeerId(query);
+        if (idRecibido > 0)
         {
             Title = "Editar cliente";
+            Subtitulo = "Actualiza la información o el estado del cliente.";
             _ = CargarAsync(idRecibido);
         }
     }
@@ -60,17 +56,21 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
     [RelayCommand]
     private async Task GuardarAsync()
     {
-        if (string.IsNullOrWhiteSpace(Nombre) || string.IsNullOrWhiteSpace(Telefono))
-        {
-            await MostrarAlertaAsync("Aviso", "Nombre y teléfono son obligatorios.");
+        var errores = new List<string>();
+        if (Validacion.Vacio(Nombre)) errores.Add("El nombre es obligatorio.");
+        else if (Nombre.Trim().Length > 100) errores.Add("El nombre no puede superar 100 caracteres.");
+        if (Validacion.Vacio(Telefono)) errores.Add("El teléfono es obligatorio.");
+        else if (!Validacion.EsTelefono(Telefono)) errores.Add("El teléfono solo admite números, espacios, guiones y + (7 a 20 caracteres).");
+        if (!Validacion.Vacio(Correo) && !Validacion.EsCorreo(Correo)) errores.Add("El correo no tiene un formato válido.");
+
+        if (!await ValidarAsync(errores))
             return;
-        }
 
         var request = new ClienteRequest
         {
             Nombre = Nombre.Trim(),
             Telefono = Telefono.Trim(),
-            Correo = string.IsNullOrWhiteSpace(Correo) ? null : Correo.Trim(),
+            Correo = Validacion.NuloSiVacio(Correo),
             IsActive = IsActive
         };
 
@@ -81,7 +81,7 @@ public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
             else
                 await _clienteService.CreateAsync(request);
 
-            await MostrarAlertaAsync("Listo", "Cliente guardado correctamente.");
+            await MostrarExitoAsync(EsEdicion ? "Cliente actualizado correctamente." : "Cliente registrado correctamente.");
             await Shell.Current.GoToAsync(".."); // Regresa a la lista
         });
     }

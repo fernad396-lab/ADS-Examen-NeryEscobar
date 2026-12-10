@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.CitaFormPage"
+                  x:DataType="vm:CitaFormViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="820">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,18,20,24" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Agenda" Style="{StaticResource Sobretitulo}" />
+                    <Label Text="{Binding Title}" Style="{StaticResource Titulo}" />
+                    <Label Text="Elige cliente, profesional, horario y los servicios. El sistema valida horario del empleado y choques de agenda."
+                           Style="{StaticResource Subtitulo}" />
+                </VerticalStackLayout>
+
+                <!-- Paso 1: cliente y empleado -->
+                <Border Style="{StaticResource Tarjeta}" Padding="20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1 · ¿Quién y con quién?" Style="{StaticResource Seccion}" />
+
+                        <Label Text="CLIENTE *" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}" IsVisible="{Binding EsNueva}">
+                            <Picker ItemsSource="{Binding Clientes}" SelectedItem="{Binding ClienteSeleccionado}" Title="Selecciona un cliente" />
+                        </Border>
+                        <Border Style="{StaticResource TarjetaAlta}" Padding="14,12" IsVisible="{Binding EsEdicion}">
+                            <Label Text="{Binding ClienteNombre, StringFormat='👤  {0}  (no se puede cambiar al reprogramar)'}" Style="{StaticResource TextoSecundario}" />
+                        </Border>
+
+                        <Label Text="EMPLEADO *" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Picker ItemsSource="{Binding Empleados}" SelectedItem="{Binding EmpleadoSeleccionado}" Title="Selecciona el profesional" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Paso 2: fecha y hora -->
+                <Border Style="{StaticResource Tarjeta}" Padding="20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="2 · ¿Cuándo?" Style="{StaticResource Seccion}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="FECHA *" Style="{StaticResource EtiquetaCampo}" />
+                                <Border Style="{StaticResource Campo}">
+                                    <DatePicker Date="{Binding Fecha}" MinimumDate="{Binding FechaMinima}" Format="dd/MM/yyyy" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="8">
+                                <Label Text="HORA DE INICIO *" Style="{StaticResource EtiquetaCampo}" />
+                                <Border Style="{StaticResource Campo}">
+                                    <TimePicker Time="{Binding Hora}" Format="HH:mm" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Paso 3: servicios (detalle de la cita) -->
+                <Border Style="{StaticResource Tarjeta}" Padding="20">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="3 · Servicios *" Style="{StaticResource Seccion}" />
+                        <Label Text="Marca uno o varios servicios." Style="{StaticResource Nota}" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Servicios}" Spacing="8" Margin="0,6,0,0">
+                            <BindableLayout.EmptyView>
+                                <Label Text="No hay servicios activos disponibles." Style="{StaticResource Nota}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ServicioSeleccionable">
+                                    <Border Style="{StaticResource TarjetaAlta}" Padding="10,8">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnServicioTapped" />
+                                        </Border.GestureRecognizers>
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <CheckBox IsChecked="{Binding Seleccionado}" VerticalOptions="Center" />
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                <Label Text="{Binding Servicio.Nombre}" FontFamily="OpenSansSemibold" />
+                                                <Label Style="{StaticResource Nota}">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding Servicio.CategoriaNombre}" TextColor="{StaticResource Lavanda}" />
+                                                            <Span Text="  ·  " TextColor="{StaticResource TextoTenue}" />
+                                                            <Span Text="{Binding Servicio.DuracionTexto}" TextColor="{StaticResource TextoTenue}" />
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" Text="{Binding Servicio.PrecioTexto}" Style="{StaticResource Monto}" FontSize="14" VerticalOptions="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Resumen + acciones fijas -->
+        <Border Grid.Row="1" BackgroundColor="{StaticResource FondoAlterno}" StrokeThickness="0" StrokeShape="RoundRectangle 0" Padding="20,12">
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding ResumenSeleccion}" Style="{StaticResource TextoSecundario}" />
+                        <Label Text="{Binding HoraFinTexto, StringFormat='Termina aprox. a las {0}'}" Style="{StaticResource Nota}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="{Binding TotalTexto}" Style="{StaticResource ValorKpi}" TextColor="{StaticResource Champagne}" VerticalOptions="Center" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button Text="Cancelar" Style="{StaticResource BotonSecundario}" Command="{Binding CancelarCommand}" />
+                    <Button Grid.Column="1" Text="Guardar cita" Command="{Binding GuardarCommand}" IsEnabled="{Binding IsNotBusy}" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Procesando..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

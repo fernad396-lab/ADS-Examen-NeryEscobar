@@ -1,71 +1,91 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
-             xmlns:models="clr-namespace:SalonBellaza.App.Models"
-             x:Class="SalonBellaza.App.View.ClientesPage"
-             x:DataType="vm:ClientesViewModel"
-             Title="{Binding Title}">
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.ClientesPage"
+                  x:DataType="vm:ClientesViewModel"
+                  Title="{Binding Title}">
 
-    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="12">
+    <Grid RowDefinitions="Auto,Auto,*">
 
-        <!-- Fila 0: búsqueda + botón nuevo -->
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
-            <SearchBar Grid.Column="0"
-                       Placeholder="Buscar por nombre o teléfono..."
-                       Text="{Binding TextoBusqueda}"
-                       SearchCommand="{Binding CargarCommand}" />
-
-            <Button Grid.Column="1"
-                    Text="+ Nuevo cliente"
-                    Command="{Binding NuevoCommand}" />
+        <!-- Encabezado -->
+        <Grid Padding="20,18,20,4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Directorio" Style="{StaticResource Sobretitulo}" />
+                <Label Text="Clientes" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Resumen}" Style="{StaticResource Subtitulo}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="＋ Nuevo" VerticalOptions="Center" Command="{Binding NuevoCommand}" />
         </Grid>
 
-        <!-- Fila 1: cargando -->
-        <ActivityIndicator Grid.Row="1"
-                           IsRunning="{Binding IsBusy}"
-                           IsVisible="{Binding IsBusy}" />
+        <!-- Búsqueda y filtros -->
+        <VerticalStackLayout Grid.Row="1" Padding="20,10,20,6" Spacing="10">
+            <Border Style="{StaticResource Buscador}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Label Text="⌕" FontSize="20" TextColor="{StaticResource Primario}" VerticalOptions="Center" />
+                    <Entry Grid.Column="1" Text="{Binding TextoBusqueda}" Placeholder="Buscar por nombre o teléfono..." ReturnCommand="{Binding CargarCommand}"
+                           IsSpellCheckEnabled="False" />
+                    <Button Grid.Column="2" Text="Buscar" Style="{StaticResource BotonBuscar}" Command="{Binding CargarCommand}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
 
-        <!-- Fila 2: lista -->
-        <CollectionView Grid.Row="2"
-                        ItemsSource="{Binding Clientes}"
-                        SelectionMode="None">
+        <!-- Listado -->
+        <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Clientes}" SelectionMode="None" Margin="20,6,20,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30,50" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="👥" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="No hay clientes para mostrar" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                        <Label Text="Ajusta la búsqueda o desliza hacia abajo para actualizar." Style="{StaticResource Nota}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="24" Color="Transparent" />
+                </CollectionView.Footer>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Cliente">
+                        <Border Style="{StaticResource TarjetaLista}">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Style="{StaticResource Avatar}">
+                                    <Label Text="{Binding Iniciales}" Style="{StaticResource AvatarTexto}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource TituloTarjeta}" />
+                                    <Label Text="{Binding Telefono, StringFormat='☎  {0}'}" Style="{StaticResource TextoSecundario}" />
+                                    <Label Text="{Binding CorreoTexto}" Style="{StaticResource Nota}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding RegistroTexto}" Style="{StaticResource Nota}" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Border Style="{StaticResource Badge}"
+                                        BackgroundColor="{Binding IsActive, Converter={StaticResource ActivoColor}, ConverterParameter=fondo}">
+                                    <Label Text="{Binding EstadoTexto}" Style="{StaticResource BadgeTexto}"
+                                           TextColor="{Binding IsActive, Converter={StaticResource ActivoColor}}" />
+                                </Border>
+                                </VerticalStackLayout>
+                                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="3" Spacing="8" HorizontalOptions="End" Margin="0,12,0,0">
+                                    <Button Text="Editar" Style="{StaticResource BotonChip}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=EditarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                    <Button Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=DesactivarCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
 
-            <CollectionView.EmptyView>
-                <Label Text="No hay clientes para mostrar."
-                       HorizontalOptions="Center"
-                       Margin="0,30" />
-            </CollectionView.EmptyView>
-
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Cliente">
-                    <Border Padding="15" Margin="0,5" StrokeShape="RoundRectangle 10">
-                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
-
-                            <VerticalStackLayout Grid.Column="0" Spacing="3">
-                                <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" />
-                                <Label Text="{Binding Telefono, StringFormat='Tel: {0}'}" />
-                                <Label Text="{Binding Correo}" FontSize="12" />
-                                <Label Text="{Binding EstadoTexto}" FontSize="12" FontAttributes="Italic" />
-                            </VerticalStackLayout>
-
-                            <!-- Los botones llaman comandos del ViewModel de la página, no del Cliente -->
-                            <Button Grid.Column="1"
-                                    Text="Editar"
-                                    VerticalOptions="Center"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=EditarCommand}"
-                                    CommandParameter="{Binding .}" />
-
-                            <Button Grid.Column="2"
-                                    Text="Desactivar"
-                                    VerticalOptions="Center"
-                                    BackgroundColor="IndianRed"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=DesactivarCommand}"
-                                    CommandParameter="{Binding .}" />
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <!-- Indicador de carga -->
+        <Border Grid.Row="2" Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Cargando..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
     </Grid>
-</ContentPage>
+</views:PaginaBase>

@@ -1,14 +1,12 @@
-﻿using SalonBellaza.App.Models;
+using SalonBellaza.App.Models;
 using SalonBellaza.App.Models.Requests;
 using SalonBellaza.App.Services.Interface;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SalonBellaza.App.Services
 {
     public class UsuarioService : IUsuarioService
     {
+        private const string Url = "api/usuario";
         private readonly ApiService _api;
 
         public UsuarioService(ApiService api)
@@ -16,9 +14,16 @@ namespace SalonBellaza.App.Services
             _api = api;
         }
 
-        public Task<Usuario> LoginAsync(LoginRequest request)
-        {
-            return _api.PostAsync<Usuario>("api/usuario/login", request);
-        }
+        public Task<List<Usuario>> GetAllAsync() => _api.GetAsync<List<Usuario>>(Url);
+
+        public Task<Usuario> GetByIdAsync(int id) => _api.GetAsync<Usuario>($"{Url}/{id}");
+
+        public Task<Usuario> CreateAsync(UsuarioRequest request) => _api.PostAsync<Usuario>(Url, request);
+
+        public Task UpdateAsync(int id, UsuarioUpdateRequest request) => _api.PutAsync($"{Url}/{id}", request);
+
+        public Task DeleteAsync(int id) => _api.DeleteAsync($"{Url}/{id}");
+
+        public Task<Usuario> LoginAsync(LoginRequest request) => _api.PostAsync<Usuario>($"{Url}/login", request);
     }
 }

@@ -1,44 +1,79 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
-<ResourceDictionary 
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Paleta "Noir Rosé": tema oscuro elegante con acentos en oro rosa, champagne y lavanda.
+    Contraste: Texto (#F7F1F8) sobre Fondo (#120D17) supera 16:1; Primario (#E6B8A2) sobre Fondo supera 10:1.
+    Para Android ver también Platforms/Android/Resources/values/colors.xml
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+    <!-- Fondos y superficies (ciruela casi negro) -->
+    <Color x:Key="Fondo">#120D17</Color>
+    <Color x:Key="FondoAlterno">#18121E</Color>
+    <Color x:Key="Superficie">#201927</Color>
+    <Color x:Key="SuperficieAlta">#2A2132</Color>
+    <Color x:Key="SuperficieCampo">#1A141F</Color>
+    <Color x:Key="Borde">#3A2F45</Color>
+    <Color x:Key="BordeSuave">#2C2335</Color>
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <!-- Acentos de marca -->
+    <Color x:Key="Primario">#E6B8A2</Color>          <!-- Oro rosa -->
+    <Color x:Key="PrimarioClaro">#F3D3C3</Color>
+    <Color x:Key="PrimarioOscuro">#C48C76</Color>
+    <Color x:Key="SobrePrimario">#2A161D</Color>     <!-- Texto sobre botones oro rosa -->
+    <Color x:Key="Champagne">#F1DDBF</Color>
+    <Color x:Key="Lavanda">#B9A3E6</Color>
+    <Color x:Key="Ciruela">#6B3F73</Color>
 
-    <Color x:Key="White">White</Color>
-    <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#190649</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
+    <!-- Texto -->
+    <Color x:Key="Texto">#F7F1F8</Color>
+    <Color x:Key="TextoSecundario">#C2B6CB</Color>
+    <Color x:Key="TextoTenue">#8C8096</Color>
+    <Color x:Key="TextoDeshabilitado">#5E5468</Color>
 
-    <Color x:Key="Gray100">#E1E1E1</Color>
-    <Color x:Key="Gray200">#C8C8C8</Color>
-    <Color x:Key="Gray300">#ACACAC</Color>
-    <Color x:Key="Gray400">#919191</Color>
-    <Color x:Key="Gray500">#6E6E6E</Color>
-    <Color x:Key="Gray600">#404040</Color>
-    <Color x:Key="Gray900">#212121</Color>
-    <Color x:Key="Gray950">#141414</Color>
+    <!-- Semánticos (estados de cita y registros) -->
+    <Color x:Key="Exito">#4CC38A</Color>           <!-- Completada / Activo -->
+    <Color x:Key="Advertencia">#F2B653</Color>     <!-- Pendiente (Solicitud) -->
+    <Color x:Key="Info">#7AA8FF</Color>            <!-- Confirmada -->
+    <Color x:Key="Peligro">#F0707E</Color>         <!-- Cancelada / Desactivar -->
+    <Color x:Key="Neutro">#8E8699</Color>          <!-- Inactivo -->
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
-    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
-    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
-    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+    <Color x:Key="ExitoFondo">#1C3A2D</Color>
+    <Color x:Key="AdvertenciaFondo">#3D3020</Color>
+    <Color x:Key="InfoFondo">#1F2B47</Color>
+    <Color x:Key="PeligroFondo">#43222A</Color>
+    <Color x:Key="NeutroFondo">#2C2833</Color>
 
-    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
-    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
-    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
-    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
-    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
-    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
-    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
-    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <Color x:Key="Transparente">Transparent</Color>
+    <Color x:Key="Blanco">#FFFFFF</Color>
+    <Color x:Key="Negro">#000000</Color>
+
+    <!-- Pinceles -->
+    <SolidColorBrush x:Key="FondoBrush" Color="{StaticResource Fondo}" />
+    <SolidColorBrush x:Key="SuperficieBrush" Color="{StaticResource Superficie}" />
+    <SolidColorBrush x:Key="PrimarioBrush" Color="{StaticResource Primario}" />
+    <SolidColorBrush x:Key="BordeBrush" Color="{StaticResource Borde}" />
+
+    <!-- Degradados de marca -->
+    <LinearGradientBrush x:Key="DegradadoMarca" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F3D3C3" Offset="0.0" />
+        <GradientStop Color="#E6B8A2" Offset="0.45" />
+        <GradientStop Color="#B9A3E6" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DegradadoHero" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#3A2443" Offset="0.0" />
+        <GradientStop Color="#2A1D33" Offset="0.55" />
+        <GradientStop Color="#1C1523" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DegradadoFondo" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1E1426" Offset="0.0" />
+        <GradientStop Color="#120D17" Offset="0.6" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DegradadoLateral" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#231A2B" Offset="0.0" />
+        <GradientStop Color="#140F19" Offset="1.0" />
+    </LinearGradientBrush>
 </ResourceDictionary>

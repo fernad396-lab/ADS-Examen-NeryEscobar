@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.PagosPage"
+                  x:DataType="vm:PagosViewModel"
+                  Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Encabezado -->
+        <Grid Padding="20,18,20,4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Caja" Style="{StaticResource Sobretitulo}" />
+                <Label Text="Pagos y corte de caja" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Resumen}" Style="{StaticResource Subtitulo}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="＋ Cobrar" VerticalOptions="Center"
+                    Style="{StaticResource BotonExito}" Command="{Binding RegistrarCommand}" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20,10,20,6" Spacing="12">
+            <!-- Filtro por día (GET api/pago?fecha=) -->
+            <Border Style="{StaticResource Tarjeta}" Padding="14">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <CheckBox IsChecked="{Binding FiltrarPorFecha}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" Style="{StaticResource Campo}">
+                        <DatePicker Date="{Binding Fecha}" Format="dddd dd/MM/yyyy" IsEnabled="{Binding FiltrarPorFecha}" />
+                    </Border>
+                    <Button Grid.Column="2" Text="Consultar" Style="{StaticResource BotonBuscar}" Command="{Binding CargarCommand}" />
+                </Grid>
+            </Border>
+
+            <!-- Resumen del corte -->
+            <Border Style="{StaticResource TarjetaHero}" Padding="18">
+                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*,*" RowSpacing="4" ColumnSpacing="10">
+                    <Label Grid.ColumnSpan="3" Text="Total cobrado" Style="{StaticResource Sobretitulo}" />
+                    <Label Grid.Row="1" Grid.ColumnSpan="3" Text="{Binding TotalTexto}" Style="{StaticResource Display}" TextColor="{StaticResource Champagne}" />
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0" Margin="0,8,0,0">
+                        <Label Text="💵 Efectivo" Style="{StaticResource Nota}" />
+                        <Label Text="{Binding EfectivoTexto}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1" Margin="0,8,0,0">
+                        <Label Text="💳 Tarjeta" Style="{StaticResource Nota}" />
+                        <Label Text="{Binding TarjetaTexto}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="2" Margin="0,8,0,0">
+                        <Label Text="🏦 Transferencia" Style="{StaticResource Nota}" />
+                        <Label Text="{Binding TransferenciaTexto}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Pagos}" SelectionMode="None" Margin="20,6,20,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30,40" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="💳" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="No hay pagos para este día" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" />
+                        <Label Text="Desmarca la fecha para ver todos los pagos." Style="{StaticResource Nota}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="24" Color="Transparent" />
+                </CollectionView.Footer>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Pago">
+                        <Border Style="{StaticResource TarjetaLista}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PagosViewModel}}, Path=VerCitaCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <Border Style="{StaticResource Avatar}">
+                                    <Label Text="{Binding Iniciales}" Style="{StaticResource AvatarTexto}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding ClienteNombre}" Style="{StaticResource TituloTarjeta}" />
+                                    <Label Text="{Binding EmpleadoNombre, StringFormat='Atendió: {0}'}" Style="{StaticResource TextoSecundario}" />
+                                    <Label Style="{StaticResource Nota}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding FechaTexto}" TextColor="{StaticResource TextoTenue}" />
+                                                <Span Text="  ·  Cita #" TextColor="{StaticResource TextoTenue}" />
+                                                <Span Text="{Binding CitaId}" TextColor="{StaticResource TextoTenue}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="{Binding MontoTexto}" Style="{StaticResource Monto}" HorizontalOptions="End" />
+                                    <Border Style="{StaticResource Badge}" HorizontalOptions="End" BackgroundColor="{StaticResource ExitoFondo}">
+                                        <Label Text="{Binding MetodoPago}" Style="{StaticResource BadgeTexto}" TextColor="{StaticResource Exito}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Border Grid.Row="2" Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Cargando pagos..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

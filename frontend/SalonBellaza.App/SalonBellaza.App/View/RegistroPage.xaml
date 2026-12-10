@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.RegistroPage"
+                  x:DataType="vm:RegistroViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="520"
+                  Background="{StaticResource DegradadoFondo}"
+                  Shell.FlyoutBehavior="Disabled">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,20,22,40" Spacing="18">
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Bienvenida al equipo" Style="{StaticResource Sobretitulo}" />
+                <Label Text="Crear cuenta" Style="{StaticResource Titulo}" />
+                <Label Text="Registra un nuevo usuario para acceder al sistema del salón." Style="{StaticResource Subtitulo}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource TarjetaAlta}" Padding="22" StrokeShape="RoundRectangle 24">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="NOMBRE COMPLETO *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry Text="{Binding NombreCompleto}" Placeholder="Ej. Daniela Flores" MaxLength="100" />
+                    </Border>
+
+                    <Label Text="CORREO *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry Text="{Binding Correo}" Placeholder="usuario@salonbelleza.com" Keyboard="Email" MaxLength="100"
+                               IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
+                    </Border>
+
+                    <Label Text="ROL *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Picker ItemsSource="{Binding RolesDisponibles}" SelectedItem="{Binding RolSeleccionado}" Title="Selecciona un rol" />
+                    </Border>
+
+                    <Label Text="CONTRASEÑA * (MÍNIMO 6 CARACTERES)" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry Text="{Binding Password}" Placeholder="••••••••" IsPassword="True" />
+                    </Border>
+
+                    <Label Text="CONFIRMAR CONTRASEÑA *" Style="{StaticResource EtiquetaCampo}" />
+                    <Border Style="{StaticResource Campo}">
+                        <Entry Text="{Binding ConfirmarPassword}" Placeholder="••••••••" IsPassword="True"
+                               ReturnCommand="{Binding CrearCommand}" />
+                    </Border>
+
+                    <Button Text="Crear cuenta" Margin="0,18,0,0"
+                            Command="{Binding CrearCommand}" IsEnabled="{Binding IsNotBusy}" />
+                    <Button Text="Ya tengo cuenta" Style="{StaticResource BotonSecundario}"
+                            Command="{Binding VolverCommand}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</views:PaginaBase>
