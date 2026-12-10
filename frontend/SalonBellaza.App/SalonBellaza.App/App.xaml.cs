@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+
 namespace SalonBellaza.App;
 
 public partial class App : Application
