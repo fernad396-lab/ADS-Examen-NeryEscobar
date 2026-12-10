@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+             x:Class="SalonBellaza.App.View.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <Grid>
+        <Border MaximumWidthRequest="420"
+                VerticalOptions="Center"
+                Padding="30"
+                Margin="20"
+                StrokeShape="RoundRectangle 16">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Salón de Belleza"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Citas y Punto de Venta"
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,10" />
+
+                <Label Text="Correo" />
+                <Entry Text="{Binding Correo}"
+                       Placeholder="correo@salonbelleza.com"
+                       Keyboard="Email" />
+
+                <Label Text="Contraseña" />
+                <Entry Text="{Binding Password}"
+                       Placeholder="********"
+                       IsPassword="True"
+                       ReturnCommand="{Binding IngresarCommand}" />
+
+                <Button Text="Ingresar"
+                        Command="{Binding IngresarCommand}"
+                        IsEnabled="{Binding IsNotBusy}"
+                        Margin="0,10,0,0" />
+
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

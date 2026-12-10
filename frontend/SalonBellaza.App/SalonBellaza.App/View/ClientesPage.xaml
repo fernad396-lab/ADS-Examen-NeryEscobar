@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+             xmlns:models="clr-namespace:SalonBellaza.App.Models"
+             x:Class="SalonBellaza.App.View.ClientesPage"
+             x:DataType="vm:ClientesViewModel"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="12">
+
+        <!-- Fila 0: búsqueda + botón nuevo -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <SearchBar Grid.Column="0"
+                       Placeholder="Buscar por nombre o teléfono..."
+                       Text="{Binding TextoBusqueda}"
+                       SearchCommand="{Binding CargarCommand}" />
+
+            <Button Grid.Column="1"
+                    Text="+ Nuevo cliente"
+                    Command="{Binding NuevoCommand}" />
+        </Grid>
+
+        <!-- Fila 1: cargando -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}" />
+
+        <!-- Fila 2: lista -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Clientes}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay clientes para mostrar."
+                       HorizontalOptions="Center"
+                       Margin="0,30" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Cliente">
+                    <Border Padding="15" Margin="0,5" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding Telefono, StringFormat='Tel: {0}'}" />
+                                <Label Text="{Binding Correo}" FontSize="12" />
+                                <Label Text="{Binding EstadoTexto}" FontSize="12" FontAttributes="Italic" />
+                            </VerticalStackLayout>
+
+                            <!-- Los botones llaman comandos del ViewModel de la página, no del Cliente -->
+                            <Button Grid.Column="1"
+                                    Text="Editar"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=EditarCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <Button Grid.Column="2"
+                                    Text="Desactivar"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="IndianRed"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=DesactivarCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -2,9 +2,9 @@
 using CommunityToolkit.Mvvm.Input;
 using SalonBellaza.App.Models.Requests;
 using SalonBellaza.App.Services.Interface;
-using SalonBelleza.App.ViewModels;
+using SalonBellaza.App.ViewModels;
 
-namespace SalonBelleza.App.ViewModels;
+namespace SalonBellaza.App.ViewModels;
 
 public partial class ClienteFormViewModel : BaseViewModel, IQueryAttributable
 {

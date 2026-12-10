@@ -2,12 +2,12 @@
 using CommunityToolkit.Mvvm.Input;
 using SalonBellaza.App.Services;
 using SalonBellaza.App.Services.Interface;
-using SalonBelleza.App.ViewModels;
+using SalonBellaza.App.ViewModels;
 using SalonBellaza.App.Models.Requests;
 
 
 
-namespace SalonBelleza.App.ViewModels;
+namespace SalonBellaza.App.ViewModels;
 
 public partial class LoginViewModel : BaseViewModel
 {

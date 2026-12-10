@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="SalonBellaza.App.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:SalonBellaza.App"
-    Title="SalonBellaza.App">
+<Shell x:Class="SalonBellaza.App.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:SalonBellaza.App.View"
+       Title="Salón de Belleza"
+       FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- La primera pantalla es el login. No aparece en el menú. -->
+    <ShellContent Route="login"
+                  ContentTemplate="{DataTemplate views:LoginPage}"
+                  FlyoutItemIsVisible="False" />
 
+    <!-- Menú lateral (en las siguientes etapas se agregan más opciones aquí) -->
+    <FlyoutItem Title="Clientes" Route="clientes">
+        <ShellContent ContentTemplate="{DataTemplate views:ClientesPage}" />
+    </FlyoutItem>
+
+    <MenuItem Text="Cerrar sesión" Clicked="OnCerrarSesionClicked" />
 </Shell>

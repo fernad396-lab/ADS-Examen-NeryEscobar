@@ -2,10 +2,10 @@
 using CommunityToolkit.Mvvm.Input;
 using SalonBellaza.App.Models;
 using SalonBellaza.App.Services.Interface;
-using SalonBelleza.App.ViewModels;
+using SalonBellaza.App.ViewModels;
 using System.Collections.ObjectModel;
 
-namespace SalonBelleza.App.ViewModels;
+namespace SalonBellaza.App.ViewModels;
 
 public partial class ClientesViewModel : BaseViewModel
 {

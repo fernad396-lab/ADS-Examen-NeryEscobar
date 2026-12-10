@@ -2,7 +2,7 @@
 using SalonBellaza.App.Services;
 
 
-namespace SalonBelleza.App.ViewModels;
+namespace SalonBellaza.App.ViewModels;
 
 public partial class BaseViewModel : ObservableObject
 {
