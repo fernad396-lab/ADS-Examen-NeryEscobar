@@ -9,7 +9,7 @@ namespace SalonBellaza.App.Services
 {
     public class ClienteService : IClienteService
     {
-        private const string Url = "api/clientes";
+        private const string Url = "api/cliente";
         private readonly ApiService _api;
 
         public ClienteService(ApiService api)

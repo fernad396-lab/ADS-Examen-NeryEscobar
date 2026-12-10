@@ -16,7 +16,7 @@ namespace SalonBelleza.Api.Controllers
             _pagoService = pagoService;
         }
 
-        // GET api/pagos?fecha=2026-12-07  (corte de caja del día)
+        // GET api/pago?fecha=2026-12-07  (corte de caja del día)
         [HttpGet]
         public async Task<ActionResult<List<PagoDto>>> GetAll([FromQuery] DateOnly? fecha)
         {

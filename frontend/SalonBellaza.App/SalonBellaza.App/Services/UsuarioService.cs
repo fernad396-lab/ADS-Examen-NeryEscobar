@@ -18,7 +18,7 @@ namespace SalonBellaza.App.Services
 
         public Task<Usuario> LoginAsync(LoginRequest request)
         {
-            return _api.PostAsync<Usuario>("api/usuarios/login", request);
+            return _api.PostAsync<Usuario>("api/usuario/login", request);
         }
     }
 }
