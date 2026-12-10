@@ -167,9 +167,14 @@ namespace SalonBelleza.Logica.Services
             if (servicioIds == null || servicioIds.Count == 0)
                 throw new BusinessException("Debe seleccionar al menos un servicio.");
 
-            var hoy = DateOnly.FromDateTime(DateTime.Now);
+            var ahora = DateTime.Now;
+            var hoy = DateOnly.FromDateTime(ahora);
             if (fecha < hoy)
                 throw new BusinessException("No se pueden agendar citas en fechas pasadas.");
+
+            // Para el día de hoy, la hora de inicio debe ser posterior a la hora actual
+            if (fecha == hoy && horaInicio <= TimeOnly.FromDateTime(ahora))
+                throw new BusinessException($"La hora {horaInicio:HH:mm} ya pasó. Para hoy elige una hora posterior a las {ahora:HH:mm}.");
 
             if (!await _context.Empleado.AnyAsync(x => x.Id == empleadoId && x.IsActive))
                 throw new NotFoundException($"No existe un empleado activo con Id {empleadoId}.");

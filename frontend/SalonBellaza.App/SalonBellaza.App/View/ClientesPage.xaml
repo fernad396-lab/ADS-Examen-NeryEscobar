@@ -66,10 +66,10 @@
                                 </Border>
                                 </VerticalStackLayout>
                                 <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="3" Spacing="8" HorizontalOptions="End" Margin="0,12,0,0">
-                                    <Button Text="Editar" Style="{StaticResource BotonChip}"
+                                    <Button x:DataType="{x:Null}" Text="Editar" Style="{StaticResource BotonChip}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=EditarCommand}"
                                         CommandParameter="{Binding .}" />
-                                    <Button Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
+                                    <Button x:DataType="{x:Null}" Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ClientesViewModel}}, Path=DesactivarCommand}"
                                         CommandParameter="{Binding .}" />
                                 </HorizontalStackLayout>
