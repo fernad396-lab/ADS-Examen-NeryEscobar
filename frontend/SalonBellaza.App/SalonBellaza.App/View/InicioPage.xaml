@@ -147,7 +147,7 @@
                             <DataTemplate x:DataType="models:Cita">
                                 <Border Style="{StaticResource Tarjeta}" Padding="14">
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InicioViewModel}}, Path=VerCitaCommand}"
+                                        <TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InicioViewModel}}, Path=VerCitaCommand}"
                                                               CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">

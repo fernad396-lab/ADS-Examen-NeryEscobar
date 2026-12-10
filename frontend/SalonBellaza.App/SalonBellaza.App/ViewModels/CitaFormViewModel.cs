@@ -127,7 +127,18 @@ public partial class CitaFormViewModel : BaseViewModel, IQueryAttributable
         if (Fecha is null) errores.Add("Selecciona la fecha de la cita.");
         else if (Fecha.Value.Date < DateTime.Today) errores.Add("No se pueden agendar citas en fechas pasadas.");
         if (Hora is null) errores.Add("Selecciona la hora de inicio.");
+
+        // Si la cita es para hoy, la hora de inicio debe ser posterior a la hora actual
+        var ahora = DateTime.Now;
+        if (Fecha is not null && Hora is not null && Fecha.Value.Date == ahora.Date && Hora.Value <= ahora.TimeOfDay)
+            errores.Add($"La hora {Hora.Value:hh\\:mm} ya pasó. Para hoy elige una hora posterior a las {ahora:HH:mm}.");
+
         if (servicioIds.Count == 0) errores.Add("Selecciona al menos un servicio.");
+
+        // La cita no puede terminar después de la medianoche (misma regla que el backend)
+        var minutos = Servicios.Where(s => s.Seleccionado).Sum(s => s.Servicio.DuracionMinutos);
+        if (Hora is not null && servicioIds.Count > 0 && Hora.Value.Add(TimeSpan.FromMinutes(minutos)) >= TimeSpan.FromDays(1))
+            errores.Add("Con esos servicios la cita terminaría después de la medianoche. Elige una hora más temprana.");
 
         if (!await ValidarAsync(errores))
             return;
