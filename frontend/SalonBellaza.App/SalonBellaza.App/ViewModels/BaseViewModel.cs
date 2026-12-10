@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using SalonBellaza.App.Helpers;
 using SalonBellaza.App.Services;
@@ -27,6 +27,11 @@ public partial class BaseViewModel : ObservableObject
     protected static SesionService? Sesion => IPlatformApplication.Current?.Services.GetService<SesionService>();
 
     protected void ActualizarRol() => EsAdmin = Sesion?.EsAdmin ?? false;
+
+    protected BaseViewModel()
+    {
+        ActualizarRol();
+    }
 
     // Ejecuta una acción mostrando el indicador de carga y traduciendo los errores a mensajes claros.
     // Devuelve true si la acción terminó sin errores.
