@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con ReporteVentasDto (SalonBelleza.Logica)
     public class ReporteVentas
     {
         public DateOnly Desde { get; set; }
@@ -14,6 +11,7 @@ namespace SalonBellaza.App.Models
         public List<ResumenEmpleado> Empleados { get; set; } = new List<ResumenEmpleado>();
     }
 
+    // Coincide con ResumenEmpleadoDto (SalonBelleza.Logica)
     public class ResumenEmpleado
     {
         public int EmpleadoId { get; set; }
@@ -28,5 +26,11 @@ namespace SalonBellaza.App.Models
         public decimal TotalIngresos { get; set; }
 
         public string IngresosTexto => $"L {TotalIngresos:N2}";
+        public string Iniciales => Texto.Iniciales(Nombre);
+
+        // Proporción de ingresos frente al mejor empleado (lo calcula el ViewModel para la barra)
+        public double Proporcion { get; set; }
+        public int Posicion { get; set; }
+        public string PosicionTexto => $"#{Posicion}";
     }
 }

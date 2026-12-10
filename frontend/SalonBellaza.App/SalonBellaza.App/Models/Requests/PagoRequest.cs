@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models.Requests
 {
+    // POST api/pago -> CreatePagoDto
     public class PagoRequest
     {
         public int CitaId { get; set; }

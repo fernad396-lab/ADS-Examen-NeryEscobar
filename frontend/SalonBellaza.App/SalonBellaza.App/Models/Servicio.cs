@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con ServicioDto (SalonBelleza.Logica)
     public class Servicio
     {
         public int Id { get; set; }
@@ -18,5 +15,9 @@ namespace SalonBellaza.App.Models
 
         public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
         public string PrecioTexto => $"L {Precio:N2}";
+        public string DuracionTexto => $"{DuracionMinutos} min";
+        public string DescripcionTexto => string.IsNullOrWhiteSpace(Descripcion) ? "Sin descripción" : Descripcion;
+
+        public override string ToString() => $"{Nombre} ({PrecioTexto})";
     }
 }

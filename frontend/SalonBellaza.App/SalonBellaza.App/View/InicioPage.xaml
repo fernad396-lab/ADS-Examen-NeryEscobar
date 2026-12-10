@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.InicioPage"
+                  x:DataType="vm:InicioViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="1180">
+
+    <RefreshView Command="{Binding CargarCommand}" IsRefreshing="{Binding IsRefreshing}">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,16,20,32" Spacing="22">
+
+                <!-- ===== Hero de bienvenida ===== -->
+                <Border Style="{StaticResource TarjetaHero}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.4" Radius="30" Offset="0,12" />
+                    </Border.Shadow>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6">
+                        <Label Text="{Binding FechaHoy}" Style="{StaticResource Sobretitulo}" />
+                        <Button Grid.Column="1" Grid.RowSpan="2" Text="Salir" Style="{StaticResource BotonChip}"
+                                VerticalOptions="Start" Command="{Binding CerrarSesionCommand}" />
+
+                        <Label Grid.Row="1" Style="{StaticResource Display}" LineBreakMode="WordWrap">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Saludo}" />
+                                    <Span Text=", " />
+                                    <Span Text="{Binding NombreUsuario}" TextColor="{StaticResource Primario}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource Subtitulo}"
+                               Text="Este es el pulso del salón hoy. Toca cualquier tarjeta para ir al módulo." />
+
+                        <VerticalStackLayout Grid.Row="3" Grid.ColumnSpan="2" Spacing="6" Margin="0,10,0,0">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Avance del día" Style="{StaticResource Nota}" />
+                                <Label Grid.Column="1" Text="{Binding AvanceTexto}" Style="{StaticResource Nota}" TextColor="{StaticResource Champagne}" />
+                            </Grid>
+                            <ProgressBar Progress="{Binding AvanceDia}" HeightRequest="8" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- ===== KPIs ===== -->
+                <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" Margin="-6,0">
+                    <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrCommand}" CommandParameter="citas" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource IconoCirculo}" BackgroundColor="{StaticResource InfoFondo}">
+                                <Label Text="📅" Style="{StaticResource IconoTexto}" />
+                            </Border>
+                            <Label Text="{Binding TotalCitasHoy}" Style="{StaticResource ValorKpi}" />
+                            <Label Text="Citas de hoy" Style="{StaticResource Nota}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrCommand}" CommandParameter="citas" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource IconoCirculo}" BackgroundColor="{StaticResource AdvertenciaFondo}">
+                                <Label Text="⏳" Style="{StaticResource IconoTexto}" />
+                            </Border>
+                            <Label Text="{Binding CitasPendientes}" Style="{StaticResource ValorKpi}" TextColor="{StaticResource Advertencia}" />
+                            <Label Text="Pendientes de confirmar" Style="{StaticResource Nota}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrCommand}" CommandParameter="pagos" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource IconoCirculo}" BackgroundColor="{StaticResource ExitoFondo}">
+                                <Label Text="💰" Style="{StaticResource IconoTexto}" />
+                            </Border>
+                            <Label Text="{Binding IngresosHoy}" Style="{StaticResource ValorKpi}" TextColor="{StaticResource Champagne}" FontSize="22" />
+                            <Label Text="{Binding PagosHoy, StringFormat='Ingresos de hoy · {0} pagos'}" Style="{StaticResource Nota}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding IrCommand}" CommandParameter="clientes" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Border Style="{StaticResource IconoCirculo}">
+                                <Label Text="👥" Style="{StaticResource IconoTexto}" />
+                            </Border>
+                            <Label Text="{Binding ClientesActivos}" Style="{StaticResource ValorKpi}" />
+                            <Label Text="Clientes activos" Style="{StaticResource Nota}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </FlexLayout>
+
+                <!-- ===== Accesos rápidos ===== -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Accesos rápidos" Style="{StaticResource Seccion}" />
+                    <FlexLayout Wrap="Wrap" Direction="Row" Margin="-5,0">
+                        <Button Text="＋ Nueva cita" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Command="{Binding NuevaCitaCommand}" />
+                        <Button Text="💳 Cobrar cita" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Style="{StaticResource BotonExito}" Command="{Binding RegistrarPagoCommand}" />
+                        <Button Text="💅 Servicios" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="servicios" />
+                        <Button Text="💇 Equipo" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="empleados" />
+                        <Button Text="🕒 Horarios" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="horarios" />
+                        <Button Text="📊 Reportes" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="reportes" />
+                    </FlexLayout>
+                </VerticalStackLayout>
+
+                <!-- ===== Agenda de hoy ===== -->
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Agenda de hoy" Style="{StaticResource Seccion}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Ver todas ›" Style="{StaticResource Enlace}" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding IrCommand}" CommandParameter="citas" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding CitasDeHoy}" Spacing="10">
+                        <BindableLayout.EmptyView>
+                            <Border Style="{StaticResource Tarjeta}" Padding="24">
+                                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                                    <Label Text="✨" FontSize="30" HorizontalOptions="Center" />
+                                    <Label Text="Sin citas para hoy" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" />
+                                    <Label Text="Agenda una nueva cita desde los accesos rápidos." Style="{StaticResource Nota}" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Cita">
+                                <Border Style="{StaticResource Tarjeta}" Padding="14">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InicioViewModel}}, Path=VerCitaCommand}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                        <Border Style="{StaticResource IconoCirculo}" WidthRequest="64" HeightRequest="52">
+                                            <Label Text="{Binding HoraInicio, StringFormat='{0:HH:mm}'}" Style="{StaticResource IconoTexto}"
+                                                   FontSize="15" FontFamily="OpenSansSemibold" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding ClienteNombre}" Style="{StaticResource TituloTarjeta}" />
+                                            <Label Text="{Binding ServiciosTexto}" Style="{StaticResource TextoSecundario}" LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding EmpleadoNombre, StringFormat='con {0}'}" Style="{StaticResource Nota}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                            <Border Style="{StaticResource Badge}" HorizontalOptions="End"
+                                                    BackgroundColor="{Binding Estado, Converter={StaticResource EstadoCitaColor}, ConverterParameter=fondo}">
+                                                <Label Text="{Binding EstadoTexto}" Style="{StaticResource BadgeTexto}"
+                                                       TextColor="{Binding Estado, Converter={StaticResource EstadoCitaColor}}" />
+                                            </Border>
+                                            <Label Text="{Binding TotalTexto}" Style="{StaticResource Monto}" FontSize="14" HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</views:PaginaBase>

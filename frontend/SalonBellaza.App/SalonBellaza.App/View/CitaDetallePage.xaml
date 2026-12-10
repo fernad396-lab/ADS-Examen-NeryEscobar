@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.CitaDetallePage"
+                  x:DataType="vm:CitaDetalleViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="820">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,16,20,32" Spacing="16" IsVisible="{Binding HayCita}">
+
+                <!-- Encabezado de la cita -->
+                <Border Style="{StaticResource TarjetaHero}">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.4" Radius="30" Offset="0,12" />
+                    </Border.Shadow>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6">
+                        <Label Text="{Binding Cita.Id, StringFormat='Cita #{0}'}" Style="{StaticResource Sobretitulo}" />
+                        <Border Grid.Column="1" Style="{StaticResource Badge}"
+                                BackgroundColor="{Binding Cita.Estado, Converter={StaticResource EstadoCitaColor}, ConverterParameter=fondo}">
+                            <Label Text="{Binding Cita.EstadoTexto}" Style="{StaticResource BadgeTexto}" FontSize="12"
+                                   TextColor="{Binding Cita.Estado, Converter={StaticResource EstadoCitaColor}}" />
+                        </Border>
+                        <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Cita.ClienteNombre}" Style="{StaticResource Display}" FontSize="28" />
+                        <Label Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource Subtitulo}">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Cita.FechaTexto}" />
+                                    <Span Text="  ·  " />
+                                    <Span Text="{Binding Cita.RangoTexto}" TextColor="{StaticResource Primario}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Cita.EmpleadoNombre, StringFormat='💇  Atiende: {0}'}" Style="{StaticResource TextoSecundario}" />
+                    </Grid>
+                </Border>
+
+                <!-- Totales -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Total a pagar" Style="{StaticResource Nota}" />
+                            <Label Text="{Binding Cita.TotalTexto}" Style="{StaticResource ValorKpi}" TextColor="{StaticResource Champagne}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Tarjeta}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Pago" Style="{StaticResource Nota}" />
+                            <Border Style="{StaticResource Badge}"
+                                    BackgroundColor="{Binding Cita.Pagada, Converter={StaticResource PagadaColor}, ConverterParameter=fondo}">
+                                <Label Text="{Binding Cita.PagoTexto}" Style="{StaticResource BadgeTexto}" FontSize="13"
+                                       TextColor="{Binding Cita.Pagada, Converter={StaticResource PagadaColor}}" />
+                            </Border>
+                            <Label Text="{Binding Cita.DuracionTotal, StringFormat='⏱ {0} minutos'}" Style="{StaticResource Nota}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Servicios (detalle de la cita) -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Servicios" Style="{StaticResource Seccion}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Detalles}" Spacing="0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:DetalleCita">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="0,10">
+                                            <Label Text="💅" FontSize="18" VerticalOptions="Center" />
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                <Label Text="{Binding ServicioNombre}" FontFamily="OpenSansSemibold" />
+                                                <Label Text="{Binding DuracionTexto}" Style="{StaticResource Nota}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="2" Text="{Binding PrecioTexto}" Style="{StaticResource Monto}" FontSize="15" VerticalOptions="Center" />
+                                        </Grid>
+                                        <BoxView Style="{StaticResource Divisor}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Acciones de estado (solo se muestran las permitidas por las reglas del backend) -->
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Acciones" Style="{StaticResource Seccion}" />
+                        <Button Text="✔  Confirmar cita" Style="{StaticResource BotonExito}"
+                                IsVisible="{Binding Cita.PuedeConfirmar}" Command="{Binding ConfirmarCitaCommand}" />
+                        <Button Text="💳  Registrar pago" IsVisible="{Binding Cita.PuedePagar}" Command="{Binding CobrarCommand}" />
+                        <Button Text="🗓  Reprogramar" Style="{StaticResource BotonSecundario}"
+                                IsVisible="{Binding Cita.PuedeReprogramar}" Command="{Binding ReprogramarCommand}" />
+                        <Button Text="✖  Cancelar cita" Style="{StaticResource BotonPeligro}"
+                                IsVisible="{Binding Cita.PuedeCancelar}" Command="{Binding CancelarCitaCommand}" />
+                        <Label Text="Esta cita ya no admite cambios." Style="{StaticResource Nota}" HorizontalOptions="Center"
+                               IsVisible="{Binding Cita.PuedeCancelar, Converter={StaticResource InvertirBool}}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Cargando..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

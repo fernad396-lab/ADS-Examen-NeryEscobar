@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con ClienteDto (SalonBelleza.Logica)
     public class Cliente
     {
         public int Id { get; set; }
@@ -13,7 +10,11 @@ namespace SalonBellaza.App.Models
         public DateTime FechaRegistro { get; set; }
         public bool IsActive { get; set; }
 
-        
         public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
+        public string Iniciales => Texto.Iniciales(Nombre);
+        public string CorreoTexto => string.IsNullOrWhiteSpace(Correo) ? "Sin correo" : Correo;
+        public string RegistroTexto => $"Cliente desde {FechaRegistro.ToString("MMM yyyy", Texto.Cultura)}";
+
+        public override string ToString() => $"{Nombre} · {Telefono}";
     }
 }

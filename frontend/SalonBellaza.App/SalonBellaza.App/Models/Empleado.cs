@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con EmpleadoDto (SalonBelleza.Logica)
     public class Empleado
     {
         public int Id { get; set; }
@@ -15,5 +12,9 @@ namespace SalonBellaza.App.Models
         public bool IsActive { get; set; }
 
         public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
+        public string Iniciales => Texto.Iniciales(Nombre);
+        public string TelefonoTexto => string.IsNullOrWhiteSpace(Telefono) ? "Sin teléfono" : Telefono;
+
+        public override string ToString() => Nombre;
     }
 }

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.CitasPage"
+                  x:DataType="vm:CitasViewModel"
+                  Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Encabezado -->
+        <Grid Padding="20,18,20,4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Agenda" Style="{StaticResource Sobretitulo}" />
+                <Label Text="Citas" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Resumen}" Style="{StaticResource Subtitulo}" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="＋ Nueva cita" VerticalOptions="Center" Command="{Binding NuevaCommand}" />
+        </Grid>
+
+        <!-- Filtros: fecha, estado y empleado (GET api/cita?fecha=&estado=&empleadoId=) -->
+        <Border Grid.Row="1" Style="{StaticResource Tarjeta}" Margin="20,10,20,6" Padding="14">
+            <VerticalStackLayout Spacing="10">
+                <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center" Margin="-5,0">
+                    <Border Style="{StaticResource Campo}" WidthRequest="230" FlexLayout.Grow="1" Margin="5">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                            <CheckBox IsChecked="{Binding FiltrarPorFecha}" VerticalOptions="Center" />
+                            <DatePicker Grid.Column="1" Date="{Binding Fecha}" Format="dd/MM/yyyy"
+                                        IsEnabled="{Binding FiltrarPorFecha}" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Campo}" WidthRequest="190" FlexLayout.Grow="1" Margin="5">
+                        <Picker ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoFiltro}" Title="Estado" />
+                    </Border>
+                    <Border Style="{StaticResource Campo}" WidthRequest="210" FlexLayout.Grow="1" Margin="5">
+                        <Picker ItemsSource="{Binding Empleados}" SelectedItem="{Binding EmpleadoFiltro}" Title="Empleado" />
+                    </Border>
+                </FlexLayout>
+                <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                    <Button Text="Limpiar" Style="{StaticResource BotonChip}" Command="{Binding LimpiarFiltrosCommand}" />
+                    <Button Text="Hoy" Style="{StaticResource BotonChip}" Command="{Binding HoyCommand}" />
+                    <Button Text="Aplicar filtros" Style="{StaticResource BotonBuscar}" Command="{Binding CargarCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Listado -->
+        <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsRefreshing}">
+            <CollectionView ItemsSource="{Binding Citas}" SelectionMode="None" Margin="20,6,20,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30,50" Spacing="8" HorizontalOptions="Center">
+                        <Label Text="📅" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="No hay citas con estos filtros" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" />
+                        <Label Text="Cambia los filtros o agenda una nueva cita." Style="{StaticResource Nota}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="24" Color="Transparent" />
+                </CollectionView.Footer>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Cita">
+                        <Border Style="{StaticResource TarjetaLista}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CitasViewModel}}, Path=VerDetalleCommand}"
+                                                      CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                                <!-- Bloque de fecha -->
+                                <Border Style="{StaticResource IconoCirculo}" WidthRequest="58" HeightRequest="64" StrokeShape="RoundRectangle 16">
+                                    <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                        <Label Text="{Binding DiaNumero}" FontFamily="OpenSansSemibold" FontSize="22"
+                                               TextColor="{StaticResource Champagne}" HorizontalOptions="Center" />
+                                        <Label Text="{Binding MesCorto}" Style="{StaticResource Sobretitulo}" FontSize="10"
+                                               CharacterSpacing="1.5" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding ClienteNombre}" Style="{StaticResource TituloTarjeta}" />
+                                    <Label Style="{StaticResource TextoSecundario}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding RangoTexto}" TextColor="{StaticResource Primario}" />
+                                                <Span Text="  ·  " TextColor="{StaticResource TextoTenue}" />
+                                                <Span Text="{Binding EmpleadoNombre}" TextColor="{StaticResource TextoSecundario}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <Label Text="{Binding ServiciosTexto}" Style="{StaticResource Nota}" MaxLines="2" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center" HorizontalOptions="End">
+                                    <Label Text="{Binding TotalTexto}" Style="{StaticResource Monto}" HorizontalOptions="End" />
+                                    <Border Style="{StaticResource Badge}" HorizontalOptions="End"
+                                            BackgroundColor="{Binding Estado, Converter={StaticResource EstadoCitaColor}, ConverterParameter=fondo}">
+                                        <Label Text="{Binding EstadoTexto}" Style="{StaticResource BadgeTexto}"
+                                               TextColor="{Binding Estado, Converter={StaticResource EstadoCitaColor}}" />
+                                    </Border>
+                                </VerticalStackLayout>
+
+                                <Grid Grid.Row="1" Grid.ColumnSpan="3" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+                                    <Border Style="{StaticResource Badge}"
+                                            BackgroundColor="{Binding Pagada, Converter={StaticResource PagadaColor}, ConverterParameter=fondo}">
+                                        <Label Text="{Binding PagoTexto}" Style="{StaticResource BadgeTexto}"
+                                               TextColor="{Binding Pagada, Converter={StaticResource PagadaColor}}" />
+                                    </Border>
+                                    <Button Grid.Column="1" Text="Ver detalle ›" Style="{StaticResource BotonChip}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CitasViewModel}}, Path=VerDetalleCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Border Grid.Row="2" Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Cargando agenda..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

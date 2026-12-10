@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:models="clr-namespace:SalonBellaza.App.Models"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.ReporteVentasPage"
+                  x:DataType="vm:ReporteVentasViewModel"
+                  Title="{Binding Title}">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20,18,20,32" Spacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Inteligencia del negocio" Style="{StaticResource Sobretitulo}" />
+                    <Label Text="Ventas por empleado" Style="{StaticResource Titulo}" />
+                    <Label Text="Cruza citas, servicios, pagos y empleados en el rango de fechas elegido." Style="{StaticResource Subtitulo}" />
+                </VerticalStackLayout>
+
+                <!-- Rango de fechas -->
+                <Border Style="{StaticResource Tarjeta}" Padding="14">
+                    <VerticalStackLayout Spacing="10">
+                        <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="End" Margin="-5,0">
+                            <VerticalStackLayout WidthRequest="200" FlexLayout.Grow="1" Margin="5">
+                                <Label Text="DESDE" Style="{StaticResource EtiquetaCampo}" />
+                                <Border Style="{StaticResource Campo}">
+                                    <DatePicker Date="{Binding Desde}" Format="dd/MM/yyyy" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout WidthRequest="200" FlexLayout.Grow="1" Margin="5">
+                                <Label Text="HASTA" Style="{StaticResource EtiquetaCampo}" />
+                                <Border Style="{StaticResource Campo}">
+                                    <DatePicker Date="{Binding Hasta}" Format="dd/MM/yyyy" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <Button Text="Generar reporte" WidthRequest="180" FlexLayout.Grow="1" Margin="5"
+                                    Command="{Binding GenerarCommand}" IsEnabled="{Binding IsNotBusy}" />
+                        </FlexLayout>
+                        <HorizontalStackLayout Spacing="8">
+                            <Button Text="Hoy" Style="{StaticResource BotonChip}" Command="{Binding RangoRapidoCommand}" CommandParameter="hoy" />
+                            <Button Text="7 días" Style="{StaticResource BotonChip}" Command="{Binding RangoRapidoCommand}" CommandParameter="semana" />
+                            <Button Text="Este mes" Style="{StaticResource BotonChip}" Command="{Binding RangoRapidoCommand}" CommandParameter="mes" />
+                            <Button Text="Este año" Style="{StaticResource BotonChip}" Command="{Binding RangoRapidoCommand}" CommandParameter="anio" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Sin reporte todavía -->
+                <Border Style="{StaticResource Tarjeta}" Padding="28"
+                        IsVisible="{Binding HayReporte, Converter={StaticResource InvertirBool}}">
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Label Text="📊" FontSize="40" HorizontalOptions="Center" />
+                        <Label Text="Elige un rango y genera el reporte" Style="{StaticResource TituloTarjeta}" HorizontalOptions="Center" />
+                        <Label Text="Verás ingresos, citas completadas y el ranking del equipo." Style="{StaticResource Nota}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Resultado -->
+                <VerticalStackLayout Spacing="16" IsVisible="{Binding HayReporte}">
+
+                    <Border Style="{StaticResource TarjetaHero}">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Opacity="0.4" Radius="30" Offset="0,12" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding PeriodoTexto}" Style="{StaticResource Sobretitulo}" />
+                            <Label Text="{Binding TotalIngresosTexto}" Style="{StaticResource Display}" TextColor="{StaticResource Champagne}" />
+                            <Label Text="{Binding MejorEmpleadoTexto, StringFormat='🏆 Mejor desempeño: {0}'}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <FlexLayout Wrap="Wrap" Direction="Row" Margin="-6,0">
+                        <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Citas en el rango" Style="{StaticResource Nota}" />
+                                <Label Text="{Binding Reporte.TotalCitas}" Style="{StaticResource ValorKpi}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Completadas" Style="{StaticResource Nota}" />
+                                <Label Text="{Binding Reporte.TotalCitasCompletadas}" Style="{StaticResource ValorKpi}" TextColor="{StaticResource Exito}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="Tasa de cumplimiento" Style="{StaticResource Nota}" />
+                                <Label Text="{Binding TasaCompletadasTexto}" Style="{StaticResource ValorKpi}" />
+                                <ProgressBar Progress="{Binding TasaCompletadas}" ProgressColor="{StaticResource Exito}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Tarjeta}" WidthRequest="150" FlexLayout.Grow="1" Margin="6">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Ticket promedio" Style="{StaticResource Nota}" />
+                                <Label Text="{Binding TicketPromedioTexto}" Style="{StaticResource ValorKpi}" FontSize="22" TextColor="{StaticResource Champagne}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </FlexLayout>
+
+                    <Label Text="Ranking del equipo" Style="{StaticResource Seccion}" />
+
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Empleados}" Spacing="10">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No hay empleados con actividad en este rango." Style="{StaticResource Nota}" />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:ResumenEmpleado">
+                                <Border Style="{StaticResource Tarjeta}">
+                                    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" RowSpacing="10">
+                                        <Border Style="{StaticResource Avatar}">
+                                            <Label Text="{Binding Iniciales}" Style="{StaticResource AvatarTexto}" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Style="{StaticResource TituloTarjeta}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding PosicionTexto}" TextColor="{StaticResource Primario}" />
+                                                        <Span Text="  " />
+                                                        <Span Text="{Binding Nombre}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <Label Style="{StaticResource Nota}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding Codigo}" TextColor="{StaticResource TextoTenue}" />
+                                                        <Span Text="  ·  " TextColor="{StaticResource TextoTenue}" />
+                                                        <Span Text="{Binding Especialidad}" TextColor="{StaticResource Lavanda}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding IngresosTexto}" Style="{StaticResource Monto}" VerticalOptions="Center" />
+
+                                        <ProgressBar Grid.Row="1" Grid.ColumnSpan="3" Progress="{Binding Proporcion}" HeightRequest="8" />
+
+                                        <Grid Grid.Row="2" Grid.ColumnSpan="3" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="6">
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding TotalCitas}" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                                                <Label Text="Citas" Style="{StaticResource Nota}" FontSize="11" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1">
+                                                <Label Text="{Binding CitasCompletadas}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Exito}" HorizontalOptions="Center" />
+                                                <Label Text="Completadas" Style="{StaticResource Nota}" FontSize="11" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="2">
+                                                <Label Text="{Binding CitasPendientes}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Advertencia}" HorizontalOptions="Center" />
+                                                <Label Text="Pendientes" Style="{StaticResource Nota}" FontSize="11" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="3">
+                                                <Label Text="{Binding CitasCanceladas}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Peligro}" HorizontalOptions="Center" />
+                                                <Label Text="Canceladas" Style="{StaticResource Nota}" FontSize="11" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="4">
+                                                <Label Text="{Binding ServiciosRealizados}" FontFamily="OpenSansSemibold" TextColor="{StaticResource Lavanda}" HorizontalOptions="Center" />
+                                                <Label Text="Servicios" Style="{StaticResource Nota}" FontSize="11" HorizontalOptions="Center" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Style="{StaticResource CargaFlotante}" IsVisible="{Binding IsBusy}">
+            <HorizontalStackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" HeightRequest="22" WidthRequest="22" />
+                <Label Text="Generando reporte..." VerticalOptions="Center" Style="{StaticResource TextoSecundario}" />
+            </HorizontalStackLayout>
+        </Border>
+    </Grid>
+</views:PaginaBase>

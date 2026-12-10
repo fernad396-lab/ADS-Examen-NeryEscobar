@@ -2,7 +2,7 @@ using SalonBellaza.App.ViewModels;
 
 namespace SalonBellaza.App.View;
 
-public partial class ClientesPage : ContentPage
+public partial class ClientesPage : PaginaBase
 {
     private readonly ClientesViewModel _viewModel;
 

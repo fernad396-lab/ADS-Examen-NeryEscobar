@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con HorarioDto (SalonBelleza.Logica)
     public class Horario
     {
         public int Id { get; set; }
@@ -14,9 +11,10 @@ namespace SalonBellaza.App.Models
         public TimeOnly HoraFin { get; set; }
         public bool IsActive { get; set; }
 
-        private static readonly string[] Dias = { "", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" };
-
-        public string DiaTexto => DiaSemana >= 1 && DiaSemana <= 7 ? Dias[DiaSemana] : "?";
+        public string DiaTexto => DiasSemana.Nombre(DiaSemana);
+        public string DiaCorto => DiaTexto.Length >= 3 ? DiaTexto.Substring(0, 3).ToUpperInvariant() : DiaTexto;
         public string RangoTexto => $"{HoraInicio:HH:mm} - {HoraFin:HH:mm}";
+        public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
+        public string HorasTexto => $"{(HoraFin - HoraInicio).TotalHours:0.#} h de trabajo";
     }
 }

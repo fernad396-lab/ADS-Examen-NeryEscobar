@@ -1,51 +1,93 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
-             x:Class="SalonBellaza.App.View.LoginPage"
-             x:DataType="vm:LoginViewModel"
-             Title="{Binding Title}"
-             Shell.NavBarIsVisible="False"
-             Shell.FlyoutBehavior="Disabled">
+<views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
+                  xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Class="SalonBellaza.App.View.LoginPage"
+                  x:DataType="vm:LoginViewModel"
+                  Title="{Binding Title}"
+                  AnchoMaximo="480"
+                  Background="{StaticResource DegradadoFondo}"
+                  Shell.NavBarIsVisible="False"
+                  Shell.FlyoutBehavior="Disabled">
 
-    <Grid>
-        <Border MaximumWidthRequest="420"
-                VerticalOptions="Center"
-                Padding="30"
-                Margin="20"
-                StrokeShape="RoundRectangle 16">
+    <ScrollView>
+        <Grid RowDefinitions="*,Auto,*" Padding="22,30">
 
-            <VerticalStackLayout Spacing="15">
+            <VerticalStackLayout Grid.Row="1" Spacing="22">
 
-                <Label Text="Salón de Belleza"
-                       FontSize="28"
-                       FontAttributes="Bold"
-                       HorizontalOptions="Center" />
+                <!-- Marca -->
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Border Style="{StaticResource Avatar}" WidthRequest="84" HeightRequest="84"
+                            StrokeShape="RoundRectangle 42" HorizontalOptions="Center">
+                        <Border.Shadow>
+                            <Shadow Brush="{StaticResource PrimarioBrush}" Opacity="0.35" Radius="30" Offset="0,8" />
+                        </Border.Shadow>
+                        <Label Text="SB" Style="{StaticResource AvatarTexto}" FontSize="28" />
+                    </Border>
+                    <Label Text="Atelier de belleza" Style="{StaticResource Sobretitulo}" HorizontalOptions="Center" />
+                    <Label Text="Salón de Belleza" Style="{StaticResource Display}" HorizontalOptions="Center" />
+                    <Label Text="Agenda, clientes y caja en un solo lugar."
+                           Style="{StaticResource Subtitulo}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
 
-                <Label Text="Citas y Punto de Venta"
-                       FontSize="14"
-                       HorizontalOptions="Center"
-                       Margin="0,0,0,10" />
+                <!-- Tarjeta de acceso -->
+                <Border Style="{StaticResource TarjetaAlta}" Padding="24" StrokeShape="RoundRectangle 26">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.45" Radius="40" Offset="0,18" />
+                    </Border.Shadow>
 
-                <Label Text="Correo" />
-                <Entry Text="{Binding Correo}"
-                       Placeholder="correo@salonbelleza.com"
-                       Keyboard="Email" />
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Iniciar sesión" Style="{StaticResource Seccion}" />
+                        <Label Text="Ingresa con tu cuenta del salón." Style="{StaticResource Nota}" Margin="0,0,0,8" />
 
-                <Label Text="Contraseña" />
-                <Entry Text="{Binding Password}"
-                       Placeholder="********"
-                       IsPassword="True"
-                       ReturnCommand="{Binding IngresarCommand}" />
+                        <Label Text="CORREO" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}">
+                            <Entry Text="{Binding Correo}"
+                                   Placeholder="correo@salonbelleza.com"
+                                   Keyboard="Email"
+                                   IsSpellCheckEnabled="False"
+                                   IsTextPredictionEnabled="False" />
+                        </Border>
 
-                <Button Text="Ingresar"
-                        Command="{Binding IngresarCommand}"
-                        IsEnabled="{Binding IsNotBusy}"
-                        Margin="0,10,0,0" />
+                        <Label Text="CONTRASEÑA" Style="{StaticResource EtiquetaCampo}" />
+                        <Border Style="{StaticResource Campo}" Padding="12,2,4,2">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Entry Text="{Binding Password}"
+                                       Placeholder="••••••••"
+                                       IsPassword="{Binding OcultarPassword}"
+                                       ReturnCommand="{Binding IngresarCommand}" />
+                                <Button Grid.Column="1"
+                                        Text="{Binding TextoVerPassword}"
+                                        Style="{StaticResource BotonChip}"
+                                        BorderWidth="0"
+                                        VerticalOptions="Center"
+                                        Command="{Binding AlternarPasswordCommand}" />
+                            </Grid>
+                        </Border>
 
-                <ActivityIndicator IsRunning="{Binding IsBusy}"
-                                   IsVisible="{Binding IsBusy}" />
+                        <Button Text="Ingresar"
+                                Margin="0,18,0,0"
+                                Command="{Binding IngresarCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Crear cuenta -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                    <Label Text="¿Aún no tienes cuenta?" Style="{StaticResource TextoSecundario}" VerticalOptions="Center" />
+                    <Label Text="Crear cuenta" Style="{StaticResource Enlace}" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CrearCuentaCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+                <Label Text="Demo: admin@salonbelleza.com · Admin123*"
+                       Style="{StaticResource Nota}" HorizontalOptions="Center" />
             </VerticalStackLayout>
-        </Border>
-    </Grid>
-</ContentPage>
+        </Grid>
+    </ScrollView>
+</views:PaginaBase>

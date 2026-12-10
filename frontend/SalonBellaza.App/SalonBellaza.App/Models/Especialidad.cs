@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace SalonBellaza.App.Models
 {
+    // Coincide con EspecialidadDto (SalonBelleza.Logica)
     public class Especialidad
     {
         public int Id { get; set; }
@@ -12,5 +9,9 @@ namespace SalonBellaza.App.Models
         public bool IsActive { get; set; }
 
         public string EstadoTexto => IsActive ? "Activo" : "Inactivo";
+        public string Iniciales => Texto.Iniciales(Nombre);
+        public string DescripcionTexto => string.IsNullOrWhiteSpace(Descripcion) ? "Sin descripción" : Descripcion;
+
+        public override string ToString() => Nombre;
     }
 }
