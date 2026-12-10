@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                   xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
@@ -32,10 +32,8 @@
                                IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
                     </Border>
 
-                    <Label Text="ROL *" Style="{StaticResource EtiquetaCampo}" />
-                    <Border Style="{StaticResource Campo}">
-                        <Picker ItemsSource="{Binding RolesDisponibles}" SelectedItem="{Binding RolSeleccionado}" Title="Selecciona un rol" />
-                    </Border>
+                    <Label Text="La cuenta se crea con rol Recepcionista. Un administrador puede cambiar el rol desde Usuarios."
+                           Style="{StaticResource Nota}" />
 
                     <Label Text="CONTRASEÑA * (MÍNIMO 6 CARACTERES)" Style="{StaticResource EtiquetaCampo}" />
                     <Border Style="{StaticResource Campo}">

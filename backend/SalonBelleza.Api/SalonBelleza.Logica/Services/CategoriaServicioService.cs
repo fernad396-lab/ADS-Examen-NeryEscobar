@@ -61,7 +61,8 @@ namespace SalonBelleza.Logica.Services
                 ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
 
             dto.Nombre = dto.Nombre.Trim();
-            if (await _context.CategoriaServicio.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
+            if (!string.Equals(categoria.Nombre, dto.Nombre, StringComparison.OrdinalIgnoreCase) &&
+                await _context.CategoriaServicio.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
                 throw new BusinessException($"Ya existe otra categoría con el nombre {dto.Nombre}.");
 
             categoria.Nombre = dto.Nombre;

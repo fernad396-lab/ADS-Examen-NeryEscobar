@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SalonBellaza.App.Helpers;
 using SalonBellaza.App.Models;
@@ -24,11 +24,6 @@ public partial class RegistroViewModel : BaseViewModel
     [ObservableProperty]
     private string confirmarPassword = string.Empty;
 
-    [ObservableProperty]
-    private string? rolSeleccionado = Roles.Recepcionista;
-
-    public List<string> RolesDisponibles { get; } = Roles.Todos.ToList();
-
     public RegistroViewModel(IUsuarioService usuarioService)
     {
         _usuarioService = usuarioService;
@@ -44,7 +39,6 @@ public partial class RegistroViewModel : BaseViewModel
         if (!Validacion.EsCorreo(Correo)) errores.Add("Ingresa un correo válido.");
         if (Password.Length < 6) errores.Add("La contraseña debe tener al menos 6 caracteres.");
         if (Password != ConfirmarPassword) errores.Add("Las contraseñas no coinciden.");
-        if (Validacion.Vacio(RolSeleccionado)) errores.Add("Selecciona un rol.");
 
         if (!await ValidarAsync(errores))
             return;
@@ -56,7 +50,8 @@ public partial class RegistroViewModel : BaseViewModel
                 NombreCompleto = NombreCompleto.Trim(),
                 Correo = Correo.Trim(),
                 Password = Password,
-                Rol = RolSeleccionado!
+                // El registro público siempre crea Recepcionista; los roles los asigna el Admin
+                Rol = Roles.Recepcionista
             });
 
             await MostrarExitoAsync($"Cuenta creada para {usuario.NombreCompleto}. Ya puedes iniciar sesión con {usuario.Correo}.");

@@ -80,11 +80,13 @@ namespace SalonBelleza.Logica.Services
 
             await ValidarCategoriaAsync(dto.CategoriaId);
 
-            if (await _context.Servicio.AnyAsync(x => x.Codigo == dto.Codigo && x.Id != id))
+            if (!string.Equals(servicio.Codigo, dto.Codigo, StringComparison.OrdinalIgnoreCase) &&
+                await _context.Servicio.AnyAsync(x => x.Codigo == dto.Codigo && x.Id != id))
                 throw new BusinessException($"Ya existe otro servicio con el código {dto.Codigo}.");
 
             dto.Nombre = dto.Nombre.Trim();
-            if (await _context.Servicio.AnyAsync(x => x.Nombre == dto.Nombre && x.CategoriaId == dto.CategoriaId && x.Id != id))
+            if ((!string.Equals(servicio.Nombre, dto.Nombre, StringComparison.OrdinalIgnoreCase) || servicio.CategoriaId != dto.CategoriaId) &&
+                await _context.Servicio.AnyAsync(x => x.Nombre == dto.Nombre && x.CategoriaId == dto.CategoriaId && x.Id != id))
                 throw new BusinessException($"Ya existe otro servicio llamado {dto.Nombre} en esa categoría.");
 
             // Cambiar el precio NO afecta citas viejas: ellas guardan su PrecioAplicado
