@@ -7,7 +7,7 @@ namespace SalonBelleza.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PagoController : ControllerBase
+    public class PagoController : ApiControllerBase
     {
         private readonly IPagoService _pagoService;
 
@@ -20,21 +20,30 @@ namespace SalonBelleza.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<List<PagoDto>>> GetAll([FromQuery] DateOnly? fecha)
         {
-            return Ok(await _pagoService.GetAllAsync(fecha));
+            return await EjecutarAsync<List<PagoDto>>(async () =>
+            {
+                return Ok(await _pagoService.GetAllAsync(fecha));
+            });
         }
 
         [HttpGet("{id:int}")]
         public async Task<ActionResult<PagoDto>> GetById(int id)
         {
-            return Ok(await _pagoService.GetByIdAsync(id));
+            return await EjecutarAsync<PagoDto>(async () =>
+            {
+                return Ok(await _pagoService.GetByIdAsync(id));
+            });
         }
 
         // Registra el pago y la cita pasa a "Completada"
         [HttpPost]
         public async Task<ActionResult<PagoDto>> Registrar(CreatePagoDto dto)
         {
-            var pago = await _pagoService.RegistrarAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = pago.Id }, pago);
+            return await EjecutarAsync<PagoDto>(async () =>
+            {
+                var pago = await _pagoService.RegistrarAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = pago.Id }, pago);
+            });
         }
     }
 }

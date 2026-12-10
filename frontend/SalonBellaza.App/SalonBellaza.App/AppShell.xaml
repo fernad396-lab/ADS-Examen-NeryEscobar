@@ -101,27 +101,27 @@
         <ShellContent Title="Clientes" ContentTemplate="{DataTemplate views:ClientesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Servicios" Route="servicios">
+    <FlyoutItem x:Name="ItemServicios" Title="Servicios" IsVisible="False" Route="servicios">
         <ShellContent Title="Servicios" ContentTemplate="{DataTemplate views:ServiciosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Categorías" Route="categorias">
+    <FlyoutItem x:Name="ItemCategorias" Title="Categorías" IsVisible="False" Route="categorias">
         <ShellContent Title="Categorías" ContentTemplate="{DataTemplate views:CategoriasPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Empleados" Route="empleados">
+    <FlyoutItem x:Name="ItemEmpleados" Title="Empleados" IsVisible="False" Route="empleados">
         <ShellContent Title="Empleados" ContentTemplate="{DataTemplate views:EmpleadosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Especialidades" Route="especialidades">
+    <FlyoutItem x:Name="ItemEspecialidades" Title="Especialidades" IsVisible="False" Route="especialidades">
         <ShellContent Title="Especialidades" ContentTemplate="{DataTemplate views:EspecialidadesPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Horarios" Route="horarios">
+    <FlyoutItem x:Name="ItemHorarios" Title="Horarios" IsVisible="False" Route="horarios">
         <ShellContent Title="Horarios" ContentTemplate="{DataTemplate views:HorariosPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Reportes" Route="reportes">
+    <FlyoutItem x:Name="ItemReportes" Title="Reportes" IsVisible="False" Route="reportes">
         <ShellContent Title="Reportes" ContentTemplate="{DataTemplate views:ReporteVentasPage}" />
     </FlyoutItem>
 

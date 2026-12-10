@@ -10,6 +10,11 @@ namespace SalonBellaza.App.Services
         public bool HaySesion => UsuarioActual is not null;
         public bool EsAdmin => UsuarioActual?.Rol == Roles.Admin;
 
+        // Secciones del menú a las que entra un Recepcionista
+        public static readonly string[] RutasRecepcionista = { "inicio", "citas", "pagos", "clientes" };
+
+        public bool PuedeEntrarA(string ruta) => EsAdmin || RutasRecepcionista.Contains(ruta);
+
         public event EventHandler? SesionCambiada;
 
         public void IniciarSesion(Usuario usuario)

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <views:PaginaBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                   xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                   xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
@@ -111,13 +111,17 @@
                         <Button Text="💳 Cobrar cita" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
                                 Style="{StaticResource BotonExito}" Command="{Binding RegistrarPagoCommand}" />
                         <Button Text="💅 Servicios" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
-                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="servicios" />
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="servicios"
+                                IsVisible="{Binding EsAdmin}" />
                         <Button Text="💇 Equipo" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
-                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="empleados" />
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="empleados"
+                                IsVisible="{Binding EsAdmin}" />
                         <Button Text="🕒 Horarios" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
-                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="horarios" />
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="horarios"
+                                IsVisible="{Binding EsAdmin}" />
                         <Button Text="📊 Reportes" WidthRequest="150" FlexLayout.Grow="1" Margin="5"
-                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="reportes" />
+                                Style="{StaticResource BotonSecundario}" Command="{Binding IrCommand}" CommandParameter="reportes"
+                                IsVisible="{Binding EsAdmin}" />
                     </FlexLayout>
                 </VerticalStackLayout>
 

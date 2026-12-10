@@ -7,7 +7,7 @@ namespace SalonBelleza.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ReporteController : ControllerBase
+    public class ReporteController : ApiControllerBase
     {
         private readonly IReporteService _reporteService;
 
@@ -21,7 +21,10 @@ namespace SalonBelleza.Api.Controllers
             [FromQuery] DateOnly desde,
             [FromQuery] DateOnly hasta)
         {
-            return Ok(await _reporteService.GetResumenPorEmpleadoAsync(desde, hasta));
+            return await EjecutarAsync<ReporteVentasDto>(async () =>
+            {
+                return Ok(await _reporteService.GetResumenPorEmpleadoAsync(desde, hasta));
+            });
         }
     }
 }
