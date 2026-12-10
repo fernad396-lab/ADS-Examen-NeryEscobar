@@ -30,6 +30,9 @@ public partial class InicioViewModel : BaseViewModel
     [ObservableProperty] private double avanceDia;
     [ObservableProperty] private string avanceTexto = string.Empty;
 
+    // Los accesos a Servicios, Equipo, Horarios y Reportes solo se muestran al Admin
+    [ObservableProperty] private bool esAdmin;
+
     public InicioViewModel(ICitaService citaService, IPagoService pagoService, IClienteService clienteService, SesionService sesion)
     {
         _citaService = citaService;
@@ -46,6 +49,7 @@ public partial class InicioViewModel : BaseViewModel
         Saludo = ahora.Hour < 12 ? "Buenos días" : ahora.Hour < 19 ? "Buenas tardes" : "Buenas noches";
         NombreUsuario = _sesion.UsuarioActual?.NombreCompleto.Split(' ').FirstOrDefault() ?? "bienvenida";
         RolUsuario = _sesion.UsuarioActual?.Rol ?? string.Empty;
+        EsAdmin = _sesion.EsAdmin;
         var fecha = ahora.ToString("dddd, dd 'de' MMMM yyyy", Texto.Cultura);
         FechaHoy = fecha.Length > 0 ? char.ToUpper(fecha[0]) + fecha.Substring(1) : fecha;
 
@@ -86,6 +90,12 @@ public partial class InicioViewModel : BaseViewModel
     [RelayCommand]
     private async Task IrAsync(string ruta)
     {
+        if (!_sesion.PuedeEntrarA(ruta))
+        {
+            await MostrarAlertaAsync("Acceso restringido", "Tu rol no tiene acceso a esta sección.");
+            return;
+        }
+
         await Shell.Current.GoToAsync($"//{ruta}");
     }
 

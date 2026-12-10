@@ -7,7 +7,7 @@ namespace SalonBelleza.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class EspecialidadController : ControllerBase
+    public class EspecialidadController : ApiControllerBase
     {
         private readonly IEspecialidadService _especialidadService;
 
@@ -19,34 +19,49 @@ namespace SalonBelleza.Api.Controllers
         [HttpGet]
         public async Task<ActionResult<List<EspecialidadDto>>> GetAll()
         {
-            return Ok(await _especialidadService.GetAllAsync());
+            return await EjecutarAsync<List<EspecialidadDto>>(async () =>
+            {
+                return Ok(await _especialidadService.GetAllAsync());
+            });
         }
 
         [HttpGet("{id:int}")]
         public async Task<ActionResult<EspecialidadDto>> GetById(int id)
         {
-            return Ok(await _especialidadService.GetByIdAsync(id));
+            return await EjecutarAsync<EspecialidadDto>(async () =>
+            {
+                return Ok(await _especialidadService.GetByIdAsync(id));
+            });
         }
 
         [HttpPost]
         public async Task<ActionResult<EspecialidadDto>> Create(CreateEspecialidadDto dto)
         {
-            var especialidad = await _especialidadService.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = especialidad.Id }, especialidad);
+            return await EjecutarAsync<EspecialidadDto>(async () =>
+            {
+                var especialidad = await _especialidadService.CreateAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = especialidad.Id }, especialidad);
+            });
         }
 
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, UpdateEspecialidadDto dto)
         {
-            await _especialidadService.UpdateAsync(id, dto);
-            return NoContent();
+            return await EjecutarAsync(async () =>
+            {
+                await _especialidadService.UpdateAsync(id, dto);
+                return NoContent();
+            });
         }
 
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Delete(int id)
         {
-            await _especialidadService.DeleteAsync(id);
-            return NoContent();
+            return await EjecutarAsync(async () =>
+            {
+                await _especialidadService.DeleteAsync(id);
+                return NoContent();
+            });
         }
     }
 }

@@ -30,7 +30,8 @@ public partial class AppShell : Shell
         ActualizarMenu();
     }
 
-    // Refleja el usuario en sesión en el encabezado del menú y muestra "Usuarios" solo al Admin
+    // Refleja el usuario en sesión en el encabezado del menú.
+    // Recepcionista: solo Inicio, Citas, Pagos y Clientes. Admin: todo el menú.
     private void ActualizarMenu()
     {
         var usuario = _sesion.UsuarioActual;
@@ -38,7 +39,9 @@ public partial class AppShell : Shell
         LblUsuario.Text = usuario?.NombreCompleto ?? "Sin sesión";
         LblRol.Text = usuario is null ? string.Empty : $"{usuario.Rol} · {usuario.Correo}";
         LblIniciales.Text = usuario?.Iniciales ?? "?";
-        ItemUsuarios.IsVisible = _sesion.EsAdmin;
+        var esAdmin = _sesion.EsAdmin;
+        foreach (var item in new[] { ItemServicios, ItemCategorias, ItemEmpleados, ItemEspecialidades, ItemHorarios, ItemReportes, ItemUsuarios })
+            item.IsVisible = esAdmin;
     }
 
     public async Task CerrarSesionAsync()
