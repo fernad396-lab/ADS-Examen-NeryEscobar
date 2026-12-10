@@ -52,6 +52,10 @@ namespace SalonBelleza.Logica.Services
             if (await _context.Servicio.AnyAsync(x => x.Codigo == dto.Codigo))
                 throw new BusinessException($"Ya existe un servicio con el código {dto.Codigo}.");
 
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.Servicio.AnyAsync(x => x.Nombre == dto.Nombre && x.CategoriaId == dto.CategoriaId))
+                throw new BusinessException($"Ya existe un servicio llamado {dto.Nombre} en esa categoría.");
+
             var servicio = new Servicio
             {
                 Codigo = dto.Codigo,
@@ -78,6 +82,10 @@ namespace SalonBelleza.Logica.Services
 
             if (await _context.Servicio.AnyAsync(x => x.Codigo == dto.Codigo && x.Id != id))
                 throw new BusinessException($"Ya existe otro servicio con el código {dto.Codigo}.");
+
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.Servicio.AnyAsync(x => x.Nombre == dto.Nombre && x.CategoriaId == dto.CategoriaId && x.Id != id))
+                throw new BusinessException($"Ya existe otro servicio llamado {dto.Nombre} en esa categoría.");
 
             // Cambiar el precio NO afecta citas viejas: ellas guardan su PrecioAplicado
             servicio.Codigo = dto.Codigo;

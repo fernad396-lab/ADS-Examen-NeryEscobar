@@ -48,6 +48,9 @@ namespace SalonBelleza.Logica.Services
             if (await _context.Cliente.AnyAsync(x => x.Telefono == dto.Telefono))
                 throw new BusinessException($"Ya existe un cliente con el teléfono {dto.Telefono}.");
 
+            if (!string.IsNullOrWhiteSpace(dto.Correo) && await _context.Cliente.AnyAsync(x => x.Correo == dto.Correo))
+                throw new BusinessException($"Ya existe un cliente con el correo {dto.Correo}.");
+
             var cliente = new Cliente
             {
                 Nombre = dto.Nombre,
@@ -70,6 +73,9 @@ namespace SalonBelleza.Logica.Services
 
             if (await _context.Cliente.AnyAsync(x => x.Telefono == dto.Telefono && x.Id != id))
                 throw new BusinessException($"Ya existe otro cliente con el teléfono {dto.Telefono}.");
+
+            if (!string.IsNullOrWhiteSpace(dto.Correo) && await _context.Cliente.AnyAsync(x => x.Correo == dto.Correo && x.Id != id))
+                throw new BusinessException($"Ya existe otro cliente con el correo {dto.Correo}.");
 
             cliente.Nombre = dto.Nombre;
             cliente.Telefono = dto.Telefono;

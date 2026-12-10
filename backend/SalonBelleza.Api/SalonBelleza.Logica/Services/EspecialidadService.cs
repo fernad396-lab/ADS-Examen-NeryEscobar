@@ -39,6 +39,10 @@ namespace SalonBelleza.Logica.Services
 
         public async Task<EspecialidadDto> CreateAsync(CreateEspecialidadDto dto)
         {
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.Especialidad.AnyAsync(x => x.Nombre == dto.Nombre))
+                throw new BusinessException($"Ya existe una especialidad con el nombre {dto.Nombre}.");
+
             var especialidad = new Especialidad
             {
                 Nombre = dto.Nombre,
@@ -56,6 +60,10 @@ namespace SalonBelleza.Logica.Services
         {
             var especialidad = await _context.Especialidad.FirstOrDefaultAsync(x => x.Id == id)
                 ?? throw new NotFoundException($"No existe la especialidad con Id {id}.");
+
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.Especialidad.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
+                throw new BusinessException($"Ya existe otra especialidad con el nombre {dto.Nombre}.");
 
             especialidad.Nombre = dto.Nombre;
             especialidad.Descripcion = dto.Descripcion;
