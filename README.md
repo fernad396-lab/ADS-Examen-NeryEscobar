@@ -4,7 +4,7 @@
 |---|---|
 | **Sistema** | Salón de Belleza (`ADS-Examen-NeryEscobar`) |
 | **Estudiante** | Nery Fernando Escobar Mejia |
-| **Número de cuenta** | `____________________` |
+| **Número de cuenta** | `123390072` |
 | **Asignatura** | Análisis y Diseño de Sistemas (ADS) |
 
 ---
@@ -184,7 +184,7 @@ Los `DELETE` realizan **desactivación lógica** (`IsActive = false`). Además, 
 
 Tablero del proyecto **ADS-SalonBelleza**:
 
-> 🔗 **Enlace a Trello:** `PEGAR_AQUÍ_EL_ENLACE_DEL_TABLERO_ADS-SalonBelleza`
+> 🔗 **Enlace a Trello:** `https://trello.com/invite/b/6b18dc2001b0801518e208b1/ATTIe824f444a834ebd0039b34e3f18b30c5280C8D68/ads-salonbelleza`
 
 ## 9. Capturas de pantalla
 
