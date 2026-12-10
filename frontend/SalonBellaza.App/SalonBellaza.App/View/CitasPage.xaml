@@ -4,6 +4,7 @@
                   xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
                   xmlns:models="clr-namespace:SalonBellaza.App.Models"
                   xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Name="Pagina"
                   x:Class="SalonBellaza.App.View.CitasPage"
                   x:DataType="vm:CitasViewModel"
                   Title="{Binding Title}">
@@ -63,7 +64,7 @@
                     <DataTemplate x:DataType="models:Cita">
                         <Border Style="{StaticResource TarjetaLista}">
                             <Border.GestureRecognizers>
-                                <TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CitasViewModel}}, Path=VerDetalleCommand}"
+                                <TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding BindingContext.VerDetalleCommand, Source={x:Reference Pagina}}"
                                                       CommandParameter="{Binding .}" />
                             </Border.GestureRecognizers>
                             <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
@@ -107,7 +108,7 @@
                                                TextColor="{Binding Pagada, Converter={StaticResource PagadaColor}}" />
                                     </Border>
                                     <Button x:DataType="{x:Null}" Grid.Column="1" Text="Ver detalle ›" Style="{StaticResource BotonChip}"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CitasViewModel}}, Path=VerDetalleCommand}"
+                                            Command="{Binding BindingContext.VerDetalleCommand, Source={x:Reference Pagina}}"
                                             CommandParameter="{Binding .}" />
                                 </Grid>
                             </Grid>

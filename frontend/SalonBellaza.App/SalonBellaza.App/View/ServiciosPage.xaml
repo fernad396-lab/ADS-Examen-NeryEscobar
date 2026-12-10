@@ -4,6 +4,7 @@
                   xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
                   xmlns:models="clr-namespace:SalonBellaza.App.Models"
                   xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Name="Pagina"
                   x:Class="SalonBellaza.App.View.ServiciosPage"
                   x:DataType="vm:ServiciosViewModel"
                   Title="{Binding Title}">
@@ -78,10 +79,10 @@
                                 </VerticalStackLayout>
                                 <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="3" Spacing="8" HorizontalOptions="End" Margin="0,12,0,0">
                                     <Button x:DataType="{x:Null}" Text="Editar" Style="{StaticResource BotonChip}"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiciosViewModel}}, Path=EditarCommand}"
+                                        Command="{Binding BindingContext.EditarCommand, Source={x:Reference Pagina}}"
                                         CommandParameter="{Binding .}" />
                                     <Button x:DataType="{x:Null}" Text="Desactivar" Style="{StaticResource BotonChipPeligro}"
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ServiciosViewModel}}, Path=DesactivarCommand}"
+                                        Command="{Binding BindingContext.DesactivarCommand, Source={x:Reference Pagina}}"
                                         CommandParameter="{Binding .}" />
                                 </HorizontalStackLayout>
                             </Grid>

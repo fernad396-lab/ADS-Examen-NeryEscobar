@@ -4,6 +4,7 @@
                   xmlns:vm="clr-namespace:SalonBellaza.App.ViewModels"
                   xmlns:models="clr-namespace:SalonBellaza.App.Models"
                   xmlns:views="clr-namespace:SalonBellaza.App.View"
+                  x:Name="Pagina"
                   x:Class="SalonBellaza.App.View.InicioPage"
                   x:DataType="vm:InicioViewModel"
                   Title="{Binding Title}"
@@ -147,7 +148,7 @@
                             <DataTemplate x:DataType="models:Cita">
                                 <Border Style="{StaticResource Tarjeta}" Padding="14">
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InicioViewModel}}, Path=VerCitaCommand}"
+                                        <TapGestureRecognizer x:DataType="{x:Null}" Command="{Binding BindingContext.VerCitaCommand, Source={x:Reference Pagina}}"
                                                               CommandParameter="{Binding .}" />
                                     </Border.GestureRecognizers>
                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">

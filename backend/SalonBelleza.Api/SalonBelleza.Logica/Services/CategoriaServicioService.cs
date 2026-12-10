@@ -39,6 +39,10 @@ namespace SalonBelleza.Logica.Services
 
         public async Task<CategoriaServicioDto> CreateAsync(CreateCategoriaServicioDto dto)
         {
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.CategoriaServicio.AnyAsync(x => x.Nombre == dto.Nombre))
+                throw new BusinessException($"Ya existe una categoría con el nombre {dto.Nombre}.");
+
             var categoria = new CategoriaServicio
             {
                 Nombre = dto.Nombre,
@@ -55,6 +59,10 @@ namespace SalonBelleza.Logica.Services
         {
             var categoria = await _context.CategoriaServicio.FirstOrDefaultAsync(x => x.Id == id)
                 ?? throw new NotFoundException($"No existe la categoría con Id {id}.");
+
+            dto.Nombre = dto.Nombre.Trim();
+            if (await _context.CategoriaServicio.AnyAsync(x => x.Nombre == dto.Nombre && x.Id != id))
+                throw new BusinessException($"Ya existe otra categoría con el nombre {dto.Nombre}.");
 
             categoria.Nombre = dto.Nombre;
             categoria.IsActive = dto.IsActive;
